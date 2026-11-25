@@ -1,0 +1,22 @@
+---
+// Every other page: services, locations, blog posts and the standalone pages
+// all keep their original root URLs (/<slug>/), so one route serves them all.
+import type { GetStaticPaths } from "astro";
+import PageEntry from "../components/PageEntry.astro";
+import { getRoutablePages, type AnyPage } from "../lib/data/pages";
+
+export const getStaticPaths = (async () => {
+  const entries = await getRoutablePages();
+  const seen = new Set<string>();
+  for (const e of entries) {
+    if (seen.has(e.id)) throw new Error(`Two content entries use the slug "${e.id}" — URLs must be unique across collections.`);
+    seen.add(e.id);
+  }
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props as { entry: AnyPage };
+const bodyClass = entry.id === "privacy-policy" ? "privacy-policy page-slug-privacy-policy" : undefined; // privacy-policy.css keys off page-slug-*
+---
+
+<PageEntry entry={entry} bodyClass={bodyClass} />

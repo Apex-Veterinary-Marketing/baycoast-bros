@@ -1,104 +1,66 @@
 ---
-// Wires every page together: SEO head, schema graph, motion layer, and the
-// fixed header/footer chrome.
+// Page shell for the baycoastbros.com replica: SEO head + schema graph, the
+// WordPress/Kadence stylesheets in their original cascade order, the Kadence
+// header/footer chrome, and the page's own scripts.
 import SeoHead from "../components/SeoHead.astro";
 import SchemaGraph from "../components/SchemaGraph.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import MotionLayer from "../components/MotionLayer.astro";
+import { chrome } from "../components/SiteChrome";
 import { getSiteSchemaNodes, buildBreadcrumb, normalizeIds } from "../lib/schema/organization";
-import { getImage } from "astro:assets";
 import { getSiteInfo } from "../lib/data/site";
 import tokensRaw from "../styles/tokens.css?raw";
-import "../styles/tokens.css";
-import "../styles/icon-font.css";
-import "../styles/fonts.css";
-import type { ImageMetadata } from "astro";
-
-// Preload the two highest-impact font FILES (not just the stylesheet) for
-// the current typeface — the body-text weight (400) and the weight
-// headings/buttons actually render at (700: no component sets heading
-// font-weight explicitly, so h1-h6 use the browser's own default bold).
-// `?url` resolves to the real hashed build output path. Swapping the
-// typeface in styles/fonts.css? Update these two paths to match (or drop
-// the preload if the new choice doesn't warrant it) — see that file.
-import interLatin400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
-import interLatin700 from "@fontsource/inter/files/inter-latin-700-normal.woff2?url";
+// Same order as the <head> of the live WordPress site.
+import "../styles/replica/wp-core.css";
+import "../styles/replica/fonts.css";
+import "../styles/replica/child.css";
+import "../styles/replica/kadence-global.css";
+import "../styles/replica/kadence-global-inline.css";
+import "../styles/replica/kadence-header.css";
+import "../styles/replica/kadence-content.css";
+import "../styles/replica/kadence-footer.css";
+import "../styles/replica/footer-widget.css";
+import fluentFormsCss from "../styles/replica/fluent-forms.css?raw";
+import privacyCss from "../styles/replica/privacy-policy.css?raw";
 
 export interface Props {
-  title: string; // page-specific title segment (e.g. "Contact Us") unless titleTemplate="full"
-  description?: string; // falls back to a generic sentence if omitted — real copy is a launch task, not a build one
-  canonical?: string; // override; default is Astro.url resolved against the configured domain — pages don't need to set this
-  ogImage?: ImageMetadata | string; // page-specific social image (e.g. a detail page's cover); falls back to public/og-default.png
+  title: string; // full <title>, used exactly as given
+  description?: string;
+  canonical?: string;
+  ogImage?: string; // path under public/ or absolute URL; falls back to public/og-default.jpg
   ogType?: "website" | "article";
-  ogImageAlt?: string; // alt text for the social image (collection pages pass their feature image's alt)
-  /** "page" (default): title becomes "{title} | {siteName}" (suffix omitted if that exceeds 60 chars —
-   *  never truncated). "full": use `title` exactly as given (the homepage composes its own brand-first title). */
-  titleTemplate?: "page" | "full";
   noindex?: boolean;
-  schemaGraph?: Record<string, any>[]; // page-specific JSON-LD nodes
-  /** Merged into this page's WebPage node, e.g. { "@type": "AboutPage" } or { "@type": "ContactPage" }. */
+  schemaGraph?: Record<string, any>[];
   webPage?: Record<string, any>;
-  /** Breadcrumb label for this page (defaults to `title`); false = no breadcrumb. */
-  breadcrumb?: string | false;
+  breadcrumb?: string | false; // label for this page's breadcrumb; false = none
+  bodyClass?: string; // extra WordPress body classes (e.g. "home")
+  titleStyle?: "hide" | "above" | "normal"; // Kadence content-title-style-*
+  pageCss?: string; // the page's own stylesheet (inlined, like WordPress did)
+  extraCss?: "fluent-forms" | "privacy-policy";
+  scripts?: string[]; // public/js/<name>.js
 }
 
-const { title, description, canonical, ogImage, ogImageAlt, ogType, titleTemplate = "page", noindex, schemaGraph, webPage, breadcrumb } = Astro.props;
+const {
+  title, description, canonical, ogImage, ogType, noindex, schemaGraph, webPage, breadcrumb,
+  bodyClass = "", titleStyle = "hide", pageCss, extraCss, scripts = [],
+} = Astro.props;
 const site = await getSiteInfo();
 
-// Title: see the Props doc comment above for the two modes.
-const finalTitle = (() => {
-  if (titleTemplate === "full") return title;
-  const withSuffix = `${title} | ${site.siteName}`;
-  return withSuffix.length <= 60 ? withSuffix : title;
-})();
-
-// Astro.site always resolves — astro.config.mjs sets it from site.ts's `url`
-// field, which ships with a non-empty placeholder — but the type is still
-// `URL | undefined`, so fall back defensively rather than assert it away.
-const siteOrigin = Astro.site ?? new URL("https://example.com");
+const siteOrigin = Astro.site ?? new URL(site.url ?? "https://baycoastbros.com");
 const toAbsolute = (path: string) => new URL(path, siteOrigin).href;
-
-// Canonical: auto-derived from the current request path unless a page opts
-// out. No page needs to pass this in normal use.
 const canonicalUrl = canonical ?? toAbsolute(Astro.url.pathname);
+const resolvedOgImage = toAbsolute(ogImage ?? "/og-default.jpg");
+const ogImageSize = ogImage ? undefined : { width: 1200, height: 630 };
 
-// OG/Twitter image: a page's own cover image if given, else the sitewide
-// placeholder — public/og-default.png (swap that file in place per project).
-// A collection page's cover (ImageMetadata) is cropped to the 1200×630
-// social-card size as a JPEG instead of sharing the raw full-size photo.
-const ogCrop = ogImage && typeof ogImage !== "string"
-  ? await getImage({ src: ogImage, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 80 })
-  : undefined;
-const resolvedOgImage = toAbsolute(ogCrop?.src ?? (typeof ogImage === "string" ? ogImage : "/og-default.png"));
-const ogImageSize = ogCrop || !ogImage ? { width: 1200, height: 630 } : undefined;
-const resolvedOgImageAlt = ogImageAlt ?? (ogImage ? undefined : site.siteName);
-
-// Preview build: SITE_URL (astro.config.mjs) points the build at a host other
-// than the production domain, e.g. the workers.dev address before DNS moves.
-// Keep it out of search results; robots.txt disallows it too.
+// Preview build (SITE_URL ≠ production domain): keep it out of search results.
 const isPreviewBuild = !!site.url && siteOrigin.origin !== new URL(site.url).origin;
-
-// theme-color: read --main straight out of tokens.css (via Vite's ?raw
-// import above) so it always matches the current brand palette with zero
-// duplication — never hard-code a hex here. --main is Tier 1 (see
-// tokens.css), always a literal hex, never a var() reference, so a plain
-// regex is enough; no need for the fuller resolver in scripts/lib/palette.mjs.
 const themeColor = tokensRaw.match(/--main:\s*(#[0-9a-fA-F]{3,8})/)?.[1];
+const finalDescription = description?.trim() || site.businessDescription || site.siteName;
 
-// Description: every page ships with SOME description, even before real copy.
-const finalDescription = description?.trim() || `${site.siteName} — lorem ipsum dolor sit amet.`;
-
-// JSON-LD: site-wide nodes (WebSite, Business — see lib/schema/organization.ts)
-// + this page's WebPage + BreadcrumbList + the page's own nodes, with every
-// short @id made absolute. A page's nodes reference {"@id": "#business"} etc.
-// without re-declaring org info.
 const breadcrumbNode = breadcrumb === false ? undefined : buildBreadcrumb(Astro.url.pathname, breadcrumb || title, siteOrigin);
 const webPageNode = {
   "@type": "WebPage",
   "@id": "#webpage",
   url: canonicalUrl,
-  name: finalTitle,
+  name: title,
   description: finalDescription,
   isPartOf: { "@id": "#website" },
   about: { "@id": "#business" },
@@ -112,63 +74,56 @@ const graph = normalizeIds(
   siteOrigin,
   canonicalUrl
 );
+
+// Body classes the Kadence stylesheets key off, as on the live site.
+const classes = [
+  bodyClass, "wp-singular", "page", "wp-custom-logo", "wp-embed-responsive", "wp-theme-kadence",
+  "wp-child-theme-kadence-child", "footer-on-bottom", "hide-focus-outline", "link-style-standard",
+  `content-title-style-${titleStyle}`, "content-width-normal", "content-style-boxed",
+  "content-vertical-padding-hide", "non-transparent-header", "mobile-non-transparent-header",
+].filter(Boolean).join(" ");
+
+const parts = chrome(Astro.url.pathname);
+const extra = extraCss === "fluent-forms" ? fluentFormsCss : extraCss === "privacy-policy" ? privacyCss : undefined;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preload" href={interLatin400} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interLatin700} as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.remove("no-js");</script>
     <SeoHead
-      title={finalTitle}
+      title={title}
       description={finalDescription}
       canonical={canonicalUrl}
       ogImage={resolvedOgImage}
       ogImageWidth={ogImageSize?.width}
       ogImageHeight={ogImageSize?.height}
-      ogImageAlt={resolvedOgImageAlt}
       ogType={ogType}
       themeColor={themeColor}
       noindex={noindex || isPreviewBuild}
     />
     <SchemaGraph graph={graph} />
-    <MotionLayer />
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <Header />
-    <main id="main-content">
-      <slot />
-    </main>
-    <Footer />
-
-    <style is:global>
-      :root { box-sizing: border-box; }
-      *, *::before, *::after { box-sizing: inherit; }
-      body { margin: 0; font-family: var(--font-body); color: var(--text); line-height: 1.5; }
-      img { max-width: 100%; height: auto; display: block; }
-      /* Base typography + focus — token-driven so re-skinning never touches components.
-         :where() keeps specificity at zero so any component rule still wins. Sections on
-         dark backgrounds (Hero, PageHeaderBanner, CtaBand) set color: inherit on their
-         headings; a new dark section must do the same. */
-      :where(h1, h2, h3, h4, h5, h6) { color: var(--heading); font-family: var(--font-heading); }
-      :where(a) { color: var(--main); }
-      :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-      /* No top padding here (2026-09-08) — the header is fixed+transparent
-         by default (see Header.astro), so Hero/PageHeaderBanner need to
-         render full-bleed behind it, not pushed below it. Each of those
-         self-manages a top padding of var(--header-height) internally so
-         their own content still clears the header while their background
-         extends up to the viewport edge. Every page opens with one of the
-         two (404 included) — a page that didn't would render its content
-         under the fixed header. */
-      main { padding-block-start: 0; padding-block-end: 0; }
-
-      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-      .skip-link { position: absolute; inset-inline-start: -999px; inset-block-start: 0; z-index: 200; background: var(--main); color: var(--on-main); padding: var(--space-sm) var(--space-md); }
-      .skip-link:focus { inset-inline-start: 0; }
-    </style>
+  <body class={classes}>
+    <div id="wrapper" class="site wp-site-blocks">
+      <a class="skip-link screen-reader-text scroll-ignore" href="#main">Skip to content</a>
+      <Fragment set:html={parts.header} />
+      <main id="inner-wrap" class="wrap kt-clear" role="main">
+        {/* After the theme CSS in the cascade, as on WordPress. */}
+        {extra && <style is:inline set:html={extra} />}
+        {pageCss && <style is:inline set:html={pageCss} />}
+        <slot />
+      </main>
+      <Fragment set:html={parts.footer} />
+    </div>
+    <script is:inline src="/js/kadence-config.js"></script>
+    <script is:inline src="/js/kadence-navigation.min.js" async></script>
+    <script is:inline src="/js/bcb-form-enhance.js"></script>
+    <Fragment set:html={parts.scrollUp} />
+    <Fragment set:html={parts.drawer} />
+    {scripts.map((name) => <script is:inline src={`/js/${name}.js`}></script>)}
+    <Fragment set:html={parts.stickyBar} />
   </body>
 </html>

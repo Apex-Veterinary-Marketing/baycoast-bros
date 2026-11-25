@@ -1,0 +1,175 @@
+/* https://baycoastbros.com/how-often-should-you-clean-your-windows/ — page styles, copied verbatim. */
+#bcb-freq-article {
+      --bcb-navy: #0f2940;
+      --bcb-blue: #1e5b86;
+      --bcb-blue-600: #2773a6;
+      --bcb-sky: #eef6fd;
+      --bcb-sky-line: #d7e6f4;
+      --bcb-ink: #1d2730;
+      --bcb-muted: #5a6773;
+      --bcb-white: #ffffff;
+      --bcb-border: #e3ecf4;
+      --bcb-amber: #fff7e6;
+      --bcb-amber-line: #f2d9a6;
+      --bcb-radius: 18px;
+      --bcb-radius-sm: 12px;
+      --bcb-shadow: 0 1px 2px rgba(15,41,64,0.05), 0 14px 30px -18px rgba(15,41,64,0.25);
+      --bcb-max: 1040px;
+      color: var(--bcb-ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      max-width: min(var(--bcb-max), 100vw);
+      margin: 0 auto;
+      padding: 0 16px 48px;
+      overflow-x: hidden;
+      width: 100%;
+      box-sizing: border-box;
+      display: block;
+    }
+    #bcb-freq-article *, #bcb-freq-article *::before, #bcb-freq-article *::after { box-sizing: border-box; }
+    #bcb-freq-article h1, #bcb-freq-article h2, #bcb-freq-article h3 { line-height: 1.2; margin: 0 0 12px; color: var(--bcb-navy); letter-spacing: -0.012em; }
+    #bcb-freq-article h2 { font-size: clamp(24px, 3vw, 31px); scroll-margin-top: 110px; }
+    #bcb-freq-article h3 { font-size: 18px; }
+    #bcb-freq-article p { margin: 0 0 14px; font-size: 17px; }
+    #bcb-freq-article p:last-child { margin-bottom: 0; }
+    #bcb-freq-article a { color: var(--bcb-blue); text-decoration: underline; text-decoration-color: rgba(30,91,134,0.35); text-underline-offset: 3px; }
+    #bcb-freq-article a:hover { text-decoration-color: currentColor; }
+    #bcb-freq-article img { display: block; max-width: 100%; height: auto; }
+    #bcb-freq-article ul, #bcb-freq-article ol { margin: 0 0 14px; padding-left: 22px; }
+    #bcb-freq-article li { margin: 0 0 8px; font-size: 16.5px; }
+    #bcb-freq-article figure { margin: 0; }
+    #bcb-freq-article figcaption { font-size: 14px; color: var(--bcb-muted); padding: 10px 4px 0; }
+
+    /* ---------- Shared ---------- */
+    #bcb-freq-article .bcb-section { margin-top: 52px; }
+    #bcb-freq-article .bcb-kicker { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bcb-blue); margin-bottom: 8px; }
+    #bcb-freq-article .bcb-photo { border-radius: var(--bcb-radius); overflow: hidden; box-shadow: var(--bcb-shadow); background: var(--bcb-sky); }
+    #bcb-freq-article .bcb-photo img { width: 100%; height: 100%; object-fit: cover; }
+    #bcb-freq-article .bcb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 15.5px; line-height: 1; text-decoration: none; border: 2px solid transparent; transition: transform .18s ease, background .18s ease; }
+    #bcb-freq-article .bcb-btn:hover { transform: translateY(-1px); }
+    #bcb-freq-article .bcb-btn-primary { background: var(--bcb-blue); color: var(--bcb-white); box-shadow: 0 10px 22px -12px rgba(30,91,134,0.7); }
+    #bcb-freq-article .bcb-btn-primary:hover { background: var(--bcb-blue-600); color: var(--bcb-white); }
+    #bcb-freq-article .bcb-btn-ghost { background: transparent; color: var(--bcb-white); border-color: rgba(255,255,255,0.45); }
+    #bcb-freq-article .bcb-btn-ghost:hover { border-color: var(--bcb-white); color: var(--bcb-white); }
+    #bcb-freq-article .bcb-callout { margin: 22px 0; padding: 16px 18px 16px 20px; border-left: 4px solid var(--bcb-blue); background: var(--bcb-sky); border-radius: 0 12px 12px 0; font-size: 15.5px; }
+    #bcb-freq-article .bcb-callout strong { color: var(--bcb-navy); }
+    #bcb-freq-article .bcb-callout p { font-size: 15.5px; }
+    #bcb-freq-article .bcb-callout--tip { border-left-color: #d9a441; background: var(--bcb-amber); }
+    #bcb-freq-article .bcb-check { list-style: none; padding: 0; }
+    #bcb-freq-article .bcb-check li { position: relative; padding-left: 28px; }
+    #bcb-freq-article .bcb-check li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--bcb-sky); color: var(--bcb-blue); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* ---------- Header: breadcrumb, title, byline (text L / photo R) ---------- */
+    #bcb-freq-article .bcb-crumbs { margin: 20px 0 14px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13.5px; color: var(--bcb-muted); }
+    #bcb-freq-article .bcb-crumbs li { margin: 0; font-size: 13.5px; }
+    #bcb-freq-article .bcb-crumbs li + li::before { content: "›"; margin-right: 6px; color: var(--bcb-sky-line); }
+    #bcb-freq-article .bcb-crumbs a { color: var(--bcb-muted); text-decoration: none; }
+    #bcb-freq-article .bcb-crumbs a:hover { color: var(--bcb-blue); }
+    #bcb-freq-article .bcb-head { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; }
+    #bcb-freq-article .bcb-head h1 { font-size: clamp(30px, 4.2vw, 44px); margin-bottom: 14px; }
+    #bcb-freq-article .bcb-dek { font-size: 19px; color: var(--bcb-muted); max-width: 56ch; margin-bottom: 20px; }
+    #bcb-freq-article .bcb-byline { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--bcb-border); font-size: 14.5px; color: var(--bcb-muted); }
+    #bcb-freq-article .bcb-byline img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center 30%; flex: none; }
+    #bcb-freq-article .bcb-byline strong { display: block; color: var(--bcb-navy); font-size: 15px; }
+    #bcb-freq-article .bcb-byline span { display: block; }
+    #bcb-freq-article .bcb-head .bcb-photo { aspect-ratio: 4 / 5; max-height: 440px; }
+
+    /* ---------- Quick answers + in this article ---------- */
+    #bcb-freq-article .bcb-summary { margin-top: 36px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 18px; }
+    #bcb-freq-article .bcb-quick { background: var(--bcb-navy); color: var(--bcb-white); border-radius: var(--bcb-radius); padding: 26px 28px; }
+    #bcb-freq-article .bcb-quick h2 { color: var(--bcb-white); font-size: 20px; margin-bottom: 14px; }
+    #bcb-freq-article .bcb-quick dl { margin: 0; display: grid; gap: 12px; }
+    #bcb-freq-article .bcb-quick dt { font-weight: 700; color: #bcd8ef; font-size: 14px; letter-spacing: 0.02em; }
+    #bcb-freq-article .bcb-quick dd { margin: 2px 0 0; font-size: 15.5px; color: #eef5fb; }
+    #bcb-freq-article .bcb-toc { align-self: start; background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius); padding: 22px 24px; }
+    #bcb-freq-article .bcb-toc h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bcb-muted); margin-bottom: 12px; }
+    #bcb-freq-article .bcb-toc ol { margin: 0; padding-left: 20px; }
+    #bcb-freq-article .bcb-toc li { font-size: 15px; margin-bottom: 8px; }
+    #bcb-freq-article .bcb-toc a { text-decoration: none; color: var(--bcb-navy); font-weight: 600; }
+    #bcb-freq-article .bcb-toc a:hover { color: var(--bcb-blue); }
+
+    /* ---------- Included: two columns of lists ---------- */
+    #bcb-freq-article .bcb-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 30px; margin-top: 6px; }
+    #bcb-freq-article .bcb-cols h3 { font-size: 14.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--bcb-muted); margin: 8px 0 10px; }
+
+    /* ---------- Frequency: full-width photo + cadence table ---------- */
+    #bcb-freq-article .bcb-wide .bcb-photo { aspect-ratio: 16 / 7; max-height: 420px; margin: 8px 0 22px; }
+    #bcb-freq-article .bcb-wide .bcb-photo img { object-position: center 18%; }
+    #bcb-freq-article .bcb-cadence { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 6px 0 0; }
+    #bcb-freq-article .bcb-cadence div { background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm); padding: 18px 16px; }
+    #bcb-freq-article .bcb-cadence strong { display: block; color: var(--bcb-blue); font-size: 20px; margin-bottom: 4px; }
+    #bcb-freq-article .bcb-cadence h3 { font-size: 16px; margin-bottom: 6px; }
+    #bcb-freq-article .bcb-cadence p { font-size: 14.5px; color: var(--bcb-muted); }
+
+    /* ---------- Cost: content left / photo right ---------- */
+    #bcb-freq-article .bcb-split { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 36px; align-items: start; }
+    #bcb-freq-article .bcb-split .bcb-photo { order: -1; }
+    #bcb-freq-article .bcb-split .bcb-photo { aspect-ratio: 4 / 3; position: sticky; top: 110px; }
+    #bcb-freq-article .bcb-factors { list-style: none; padding: 0; margin: 0; counter-reset: f; }
+    #bcb-freq-article .bcb-factors li { position: relative; padding: 0 0 14px 44px; margin: 0 0 14px; border-bottom: 1px solid var(--bcb-border); }
+    #bcb-freq-article .bcb-factors li:last-child { border-bottom: 0; }
+    #bcb-freq-article .bcb-factors li::before { counter-increment: f; content: counter(f); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--bcb-navy); color: var(--bcb-white); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+    #bcb-freq-article .bcb-factors strong { color: var(--bcb-navy); }
+
+    /* ---------- Use cases: two-up photos + three cards ---------- */
+    #bcb-freq-article .bcb-twoup { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 6px 0 24px; }
+    #bcb-freq-article .bcb-twoup .bcb-photo { aspect-ratio: 16 / 10; }
+    #bcb-freq-article .bcb-cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    #bcb-freq-article .bcb-case { background: var(--bcb-sky); border: 1px solid var(--bcb-sky-line); border-radius: var(--bcb-radius-sm); padding: 20px; }
+    #bcb-freq-article .bcb-case h3 { font-size: 17px; }
+    #bcb-freq-article .bcb-case p { font-size: 15px; }
+
+    /* ---------- Provider checklist ---------- */
+    #bcb-freq-article .bcb-ask { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 6px; }
+    #bcb-freq-article .bcb-ask li { background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm); padding: 14px 16px 14px 44px; margin: 0; }
+    #bcb-freq-article .bcb-ask li::before { left: 14px; top: 15px; }
+    #bcb-freq-article .bcb-ask strong { color: var(--bcb-navy); display: block; margin-bottom: 2px; }
+    #bcb-freq-article .bcb-quote { margin-top: 24px; display: block; background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius); padding: 20px 22px; }
+    #bcb-freq-article .bcb-quote blockquote { margin: 0; padding: 0; border: 0; background: none; font-size: 15.5px; font-style: normal; }
+    #bcb-freq-article .bcb-quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 13.5px; color: var(--bcb-muted); }
+
+    /* ---------- Related reading ---------- */
+    #bcb-freq-article .bcb-related { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; }
+    #bcb-freq-article .bcb-related a { display: block; text-decoration: none; background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm); padding: 18px; color: var(--bcb-ink); transition: border-color .18s ease, transform .18s ease; }
+    #bcb-freq-article .bcb-related a:hover { border-color: var(--bcb-blue); transform: translateY(-2px); }
+    #bcb-freq-article .bcb-related small { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bcb-blue); font-weight: 700; margin-bottom: 6px; }
+    #bcb-freq-article .bcb-related strong { display: block; color: var(--bcb-navy); font-size: 16px; margin-bottom: 4px; }
+    #bcb-freq-article .bcb-related span { font-size: 14px; color: var(--bcb-muted); }
+
+    /* ---------- FAQ ---------- */
+    #bcb-freq-article .bcb-faq details { border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm); background: var(--bcb-white); margin-bottom: 10px; }
+    #bcb-freq-article .bcb-faq summary { cursor: pointer; list-style: none; padding: 16px 48px 16px 18px; font-weight: 700; color: var(--bcb-navy); font-size: 16.5px; position: relative; }
+    #bcb-freq-article .bcb-faq summary::-webkit-details-marker { display: none; }
+    #bcb-freq-article .bcb-faq summary::after { content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--bcb-sky); color: var(--bcb-blue); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+    #bcb-freq-article .bcb-faq details[open] summary::after { content: "–"; }
+    #bcb-freq-article .bcb-faq details p { padding: 0 18px 16px; font-size: 15.5px; }
+
+    /* ---------- Soft CTA band ---------- */
+    #bcb-freq-article .bcb-final { margin-top: 52px; background: linear-gradient(135deg, var(--bcb-navy), #163a5c); color: var(--bcb-white); border-radius: var(--bcb-radius); padding: 36px 40px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+    #bcb-freq-article .bcb-final h2 { color: var(--bcb-white); font-size: clamp(22px, 2.6vw, 28px); margin-bottom: 6px; }
+    #bcb-freq-article .bcb-final p { color: #d5e4f1; font-size: 16px; }
+    #bcb-freq-article .bcb-final .bcb-cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      #bcb-freq-article .bcb-cadence { grid-template-columns: repeat(2, 1fr); }
+      #bcb-freq-article .bcb-related { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 860px) {
+      #bcb-freq-article .bcb-head { grid-template-columns: 1fr; gap: 22px; }
+      #bcb-freq-article .bcb-head .bcb-photo { aspect-ratio: 4 / 3; max-height: 360px; }
+      #bcb-freq-article .bcb-summary, #bcb-freq-article .bcb-split, #bcb-freq-article .bcb-cases, #bcb-freq-article .bcb-final { grid-template-columns: 1fr; }
+      #bcb-freq-article .bcb-split .bcb-photo { position: static; order: -1; }
+    }
+    @media (max-width: 767px) {
+      #bcb-freq-article { padding: 0 13px 32px; }
+      #bcb-freq-article .bcb-section { margin-top: 40px; }
+      #bcb-freq-article .bcb-quick { padding: 20px 16px; }
+      #bcb-freq-article .bcb-toc { padding: 18px 16px; }
+      #bcb-freq-article .bcb-final { padding: 26px 18px; }
+      #bcb-freq-article .bcb-final .bcb-btn { width: 100%; }
+    }
+    @media (max-width: 700px) {
+      #bcb-freq-article .bcb-cols, #bcb-freq-article .bcb-cadence, #bcb-freq-article .bcb-twoup, #bcb-freq-article .bcb-ask, #bcb-freq-article .bcb-related { grid-template-columns: 1fr; }
+      #bcb-freq-article .bcb-wide .bcb-photo { aspect-ratio: 4 / 3; }
+    }

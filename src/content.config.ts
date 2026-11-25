@@ -1,57 +1,49 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
-// Field names mirror the Webflow CMS collections the designs get rebuilt in.
-const leaders = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx,json}", base: "./src/content/leaders" }),
-  schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      bioShort: z.string().optional(), // rich text (HTML/MD) — Webflow: RichText
-      bio: z.string().optional(), // rich text (HTML/MD) — Webflow: RichText
-      mainImage: image().optional(),
-      imageAltText: z.string().optional(),
-    }),
+// Every page of baycoastbros.com is one entry. The Markdown body is the page's
+// HTML exactly as it was on the WordPress site (rendered with set:html, never
+// through Markdown). Each page's own stylesheet sits next door in
+// src/styles/replica/pages/<slug>.css, keyed by the entry id (= the URL slug).
+//
+// Shared fields (Webflow-style names, so the collections map onto a Webflow build):
+//   name            the page's H1, used for listings, nav and breadcrumbs
+//   titleTag        <title>, used exactly as written (no suffix added)
+//   metaDescription meta description
+//   ogImage         social image path (public/), optional
+//   showTitle       true = render the Kadence title hero above the body (gallery)
+//   scripts         public/js/<name>.js behaviours this page needs
+const page = z.object({
+  name: z.string(),
+  titleTag: z.string(),
+  metaDescription: z.string(),
+  ogImage: z.string().optional(),
+  showTitle: z.boolean().default(false),
+  scripts: z.array(z.enum(["bcb-reviews", "bcb-gallery-carousel", "bcb-gallery-defer", "bcb-service-finder", "bcb-quote-form"])).default([]),
 });
 
-const staff = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx,json}", base: "./src/content/staff" }),
-  schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      position: z.string().optional(),
-      image: image().optional(),
-      bio: z.string().optional(), // rich text
-      imageAltText: z.string().optional(),
-    }),
+const entries = (dir: string) => glob({ pattern: "**/*.md", base: `./src/content/${dir}` });
+
+// One page per service: 23 exterior services + 9 window-cleaning specialties.
+const services = defineCollection({
+  loader: entries("services"),
+  schema: page.extend({ category: z.enum(["exterior", "window"]) }),
 });
 
-// Site FAQ page, in `order` (ascending).
-const faqs = defineCollection({
-  loader: glob({ pattern: "**/*.{md,json}", base: "./src/content/faqs" }),
-  schema: z.object({
-    question: z.string(),
-    answer: z.string(), // rich text
-    order: z.number().default(0),
-  }),
+// City hub pages (Land O' Lakes, Lutz, Tampa, Carrollwood, Wesley Chapel).
+const locations = defineCollection({ loader: entries("locations"), schema: page });
+
+// Guides and pricing articles. They keep their original root URLs.
+const blog = defineCollection({
+  loader: entries("blog"),
+  schema: page.extend({ publishedDate: z.coerce.date() }),
 });
 
-const testimonials = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx,json}", base: "./src/content/testimonials" }),
-  schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      testimonial: z.string(),
-      image: image().optional(), // usage optional — slider/card render fine without one
-      imageAltText: z.string().optional(),
-    }),
-});
+// Everything else: home, services hub, areas, gallery, testimonials, contact, legal.
+const pages = defineCollection({ loader: entries("pages"), schema: page });
 
-// Links to the site's own social profile pages. "icon" names a key into
-// src/lib/icons/social.ts's inline-SVG library rather than an image asset,
-// so the icon can inherit color via currentColor (header/footer render it
-// differently depending on scroll/theme state).
-export const SOCIAL_ICON_KEYS = ["linkedin", "facebook", "x", "instagram", "tiktok", "google"] as const;
+// Links to the business's own social profiles (used for schema sameAs).
+export const SOCIAL_ICON_KEYS = ["facebook", "instagram", "tiktok", "google"] as const;
 export type SocialIconKey = (typeof SOCIAL_ICON_KEYS)[number];
 
 const socialLinks = defineCollection({
@@ -62,4 +54,4 @@ const socialLinks = defineCollection({
   }),
 });
 
-export const collections = { leaders, staff, faqs, socialLinks, testimonials };
+export const collections = { services, locations, blog, pages, socialLinks };

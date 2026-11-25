@@ -18,9 +18,10 @@ import { evaluate } from "./lib/palette.mjs";
 
 const SRC = "src";
 const TOKENS_FILE = path.join(SRC, "styles", "tokens.css");
-// Third-party / generated CSS that legitimately contains literals.
-const SKIP_FILES = new Set([TOKENS_FILE, path.join(SRC, "styles", "icon-font.css")].map((p) => path.normalize(p)));
-const SKIP_DIRS = new Set([path.join(SRC, "content")].map((p) => path.normalize(p)));
+// Generated CSS that legitimately contains literals. src/styles/replica/ (the
+// WordPress/Kadence stylesheets of baycoastbros.com, kept verbatim) is skipped too.
+const SKIP_FILES = new Set([TOKENS_FILE].map((p) => path.normalize(p)));
+const SKIP_DIRS = new Set([path.join(SRC, "content"), path.join(SRC, "styles", "replica")].map((p) => path.normalize(p)));
 
 const errors = [];
 const warnings = [];

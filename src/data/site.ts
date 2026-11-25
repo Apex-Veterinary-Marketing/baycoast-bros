@@ -26,11 +26,6 @@ export interface SiteInfo {
   openingHoursSpecification?: { dayOfWeek: string[]; opens: string; closes: string }[];
   hours?: string; // rich text/HTML
   logoColor?: string; // asset path
-  logoWhite?: string; // asset path
-  footerAbout?: string; // ~160-char blurb, Footer's About Us column
-  // Show the Staff section on /about and build the /about/<staff> pages.
-  // false hides both (and their links) without deleting any content.
-  showStaff?: boolean;
   url?: string; // site's canonical origin, e.g. "https://example.com" — the SINGLE
   // place the domain is configured. astro.config.mjs imports this file directly
   // and sets Astro's `site` from this field, so canonical URLs, OG/Twitter tags,
@@ -41,24 +36,24 @@ export interface SiteInfo {
   businessSchemaType?: string | string[];
 }
 
-// Placeholder data — replace per project.
+// Bay Coast Bros Exterior Solutions LLC — values from baycoastbros.com
+// (header, footer, privacy policy and the Google Business Profile link).
 export const siteInfo: SiteInfo = {
-  siteName: "Lorem Ipsum",
-  phoneNumber: "(000) 000-0000",
-  email: "hello@example.com",
-  address: "123 Lorem St",
-  addressLine2: "Ipsum, ST 00000",
-  ctaUrl: "/contact-us",
-  ctaLabel: "Get in Touch",
-  hours: "<p>Mon&ndash;Fri: 8am&ndash;6pm<br>Sat: 9am&ndash;1pm<br>Sun: Closed</p>",
-  footerAbout:
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.",
-  showStaff: true,
-  url: "https://example.com",
+  siteName: "Bay Coast Bros Exterior Solutions",
+  phoneNumber: "(813) 407-1210",
+  email: "baycoastbros@gmail.com",
+  address: "1023 Waterdale Ct",
+  addressLine2: "Lutz, FL 33559",
+  addressLocality: "Lutz",
+  addressRegion: "FL",
+  postalCode: "33559",
+  addressLink:
+    "https://www.google.com/maps/place/Bay+Coast+Bros+Exterior+Solutions/@28.1717562,-82.4261004,17z/data=!3m1!4b1!4m6!3m5!1s0x4af07870b1729cf3:0x4bb25ca4e31fdc7e!8m2!3d28.1717515!4d-82.4235255!16s%2Fg%2F11yxdjd7qg?entry=ttu",
+  ctaUrl: "/contact/",
+  ctaLabel: "Get a Free Quote",
+  businessDescription:
+    "Family-run exterior cleaning company in Lutz and Land O' Lakes, FL: pressure washing, soft washing, window cleaning, gutter cleaning, roof cleaning, paver sealing and palm tree trimming across Pasco and Hillsborough counties.",
+  url: "https://baycoastbros.com",
   businessSchemaType: "LocalBusiness",
-  // Placeholder mark + wordmark (scripts/generate-logo-placeholders.mjs) —
-  // replace both with the real logo files (same public/ paths, or update
-  // these to point at new ones).
-  logoWhite: "/logo-white.svg",
-  logoColor: "/logo-color.svg",
+  logoColor: "/images/uploads/2026/06/cropped-transp-logo-2.png",
 };

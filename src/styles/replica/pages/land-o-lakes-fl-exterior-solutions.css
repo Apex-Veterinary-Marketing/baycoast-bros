@@ -1,0 +1,239 @@
+/* https://baycoastbros.com/land-o-lakes-fl-exterior-solutions/ — page styles, copied verbatim. */
+#bcb-lol-city {
+      --bcb-navy: #0f2940;
+      --bcb-blue: #1e5b86;
+      --bcb-blue-600: #2773a6;
+      --bcb-ink: #1d2730;
+      --bcb-muted: #5a6773;
+      --bcb-white: #ffffff;
+      --bcb-sky: #eef6fd;
+      --bcb-sky-line: #d7e6f4;
+      --bcb-border: #e3ecf4;
+      --bcb-radius: 16px;
+      --bcb-radius-sm: 10px;
+      --bcb-shadow: 0 1px 2px rgba(15,41,64,0.05), 0 12px 28px -16px rgba(15,41,64,0.22);
+      --bcb-shadow-hover: 0 2px 4px rgba(15,41,64,0.06), 0 22px 40px -20px rgba(15,41,64,0.30);
+      --bcb-ease: cubic-bezier(0.23, 1, 0.32, 1);
+      --bcb-max: 1120px;
+      --bcb-measure: 68ch;
+      color: var(--bcb-ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.65; max-width: var(--bcb-max); margin: 0 auto; padding: 0 16px 56px;
+      box-sizing: border-box; -webkit-overflow-scrolling: touch; touch-action: pan-y; overflow: visible !important;
+    }
+    #bcb-lol-city *, #bcb-lol-city *::before, #bcb-lol-city *::after { box-sizing: border-box; }
+    #bcb-lol-city h1, #bcb-lol-city h2, #bcb-lol-city h3 { line-height: 1.22; margin: 0 0 12px; color: inherit; letter-spacing: -0.01em; }
+    #bcb-lol-city p { margin: 0 0 14px; }
+
+    /* ---------- Hero ---------- */
+    #bcb-lol-city .bcb-hero {
+      position: relative; margin-top: 20px; border-radius: var(--bcb-radius); overflow: hidden;
+      background: linear-gradient(125deg, #0c2236, #1c5577 56%, #2f86bd);
+      color: var(--bcb-white); padding: 40px 32px; display: grid;
+      grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center;
+    }
+    #bcb-lol-city .bcb-hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(120% 90% at 12% 8%, rgba(255,255,255,0.16), rgba(255,255,255,0) 46%);
+    }
+    #bcb-lol-city .bcb-hero > * { position: relative; z-index: 1; }
+    #bcb-lol-city .bcb-eyebrow {
+      display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    #bcb-lol-city h1 { font-size: clamp(30px, 4.6vw, 45px); max-width: 18ch; margin-bottom: 14px; }
+    #bcb-lol-city .bcb-lead { font-size: 17.5px; max-width: 60ch; color: rgba(255,255,255,0.92); }
+    #bcb-lol-city .bcb-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    #bcb-lol-city a.bcb-btn {
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--bcb-radius-sm); padding: 12px 20px; font-weight: 700; font-size: 15px;
+      transition: transform 0.16s var(--bcb-ease), box-shadow 0.16s var(--bcb-ease), background-color 0.16s var(--bcb-ease);
+      touch-action: manipulation;
+    }
+    #bcb-lol-city .bcb-btn-primary { background: var(--bcb-white); color: var(--bcb-navy); box-shadow: 0 8px 18px -10px rgba(0,0,0,0.45); }
+    #bcb-lol-city .bcb-btn-secondary { border: 1px solid rgba(255,255,255,0.55); color: var(--bcb-white); background: rgba(255,255,255,0.06); }
+    #bcb-lol-city a.bcb-btn:focus-visible { outline: 2px solid #bfe1f8; outline-offset: 3px; }
+    #bcb-lol-city .bcb-hero img { width: 100%; height: 100%; min-height: 300px; object-fit: cover; border-radius: 12px; display: block; box-shadow: 0 14px 34px -18px rgba(0,0,0,0.55); }
+
+    /* ---------- Section rhythm + headers ---------- */
+    #bcb-lol-city .bcb-section { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--bcb-border); }
+    #bcb-lol-city .bcb-section > h2 {
+      position: relative; font-size: clamp(23px, 3.1vw, 31px); color: var(--bcb-navy); padding-bottom: 14px; margin-bottom: 20px;
+    }
+    #bcb-lol-city .bcb-section > h2::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 46px; height: 3px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--bcb-navy), var(--bcb-blue-600));
+    }
+    /* Plain body prose stays at a comfortable reading measure; full-width blocks (callouts, grids, map) fill the column so no section hugs one side. */
+    #bcb-lol-city .bcb-section > p:not(.bcb-intro-card) { max-width: var(--bcb-measure); }
+    #bcb-lol-city .bcb-section-intro { color: var(--bcb-muted); max-width: var(--bcb-measure); font-size: 16.5px; margin-bottom: 18px; }
+    #bcb-lol-city .bcb-intro-card {
+      max-width: 100%; width: 100%;
+      background: var(--bcb-sky); border: 1px solid var(--bcb-sky-line); border-left: 4px solid var(--bcb-blue);
+      border-radius: var(--bcb-radius-sm); padding: 15px 18px; color: var(--bcb-ink); font-weight: 500; font-size: 16.5px;
+    }
+
+    /* ---------- Cards (shared) ---------- */
+    #bcb-lol-city .bcb-card-base {
+      background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius);
+      box-shadow: var(--bcb-shadow);
+    }
+
+    /* Service groups */
+    #bcb-lol-city .bcb-service-groups { display: grid; gap: 18px; grid-template-columns: repeat(12, minmax(0,1fr)); }
+    #bcb-lol-city .bcb-service-group {
+      grid-column: span 12; position: relative; overflow: hidden; padding: 20px 20px 22px;
+      background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius); box-shadow: var(--bcb-shadow);
+      transition: transform 0.18s var(--bcb-ease), box-shadow 0.18s var(--bcb-ease), border-color 0.18s var(--bcb-ease);
+    }
+    #bcb-lol-city .bcb-service-group::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+      background: linear-gradient(90deg, var(--bcb-blue-600), #57aee6);
+    }
+    #bcb-lol-city .bcb-service-group h3 { color: var(--bcb-blue); font-size: clamp(19px, 2.1vw, 23px); margin-bottom: 8px; }
+    #bcb-lol-city .bcb-service-group p { color: var(--bcb-muted); font-size: 14.5px; margin-bottom: 14px; }
+    #bcb-lol-city .bcb-chip-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px; }
+    #bcb-lol-city .bcb-chip-list a {
+      text-decoration: none; display: inline-block; background: var(--bcb-sky); border: 1px solid var(--bcb-sky-line);
+      color: var(--bcb-navy); border-radius: var(--bcb-radius-sm); padding: 8px 13px; font-weight: 700; font-size: 13.5px;
+      transition: transform 0.14s var(--bcb-ease), background-color 0.14s var(--bcb-ease), border-color 0.14s var(--bcb-ease);
+      touch-action: manipulation;
+    }
+    #bcb-lol-city .bcb-chip-list a:focus-visible { outline: 2px solid var(--bcb-blue-600); outline-offset: 2px; }
+
+    /* Feature cards */
+    #bcb-lol-city .bcb-feature-grid { display: grid; gap: 18px; grid-template-columns: repeat(12, minmax(0,1fr)); }
+    #bcb-lol-city .bcb-feature-card {
+      grid-column: span 12; overflow: hidden; background: var(--bcb-white); border: 1px solid var(--bcb-border);
+      border-radius: var(--bcb-radius); box-shadow: var(--bcb-shadow);
+      transition: transform 0.18s var(--bcb-ease), box-shadow 0.18s var(--bcb-ease), border-color 0.18s var(--bcb-ease);
+    }
+    #bcb-lol-city .bcb-feature-card .bcb-media { overflow: hidden; }
+    #bcb-lol-city .bcb-feature-card img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.5s var(--bcb-ease); }
+    #bcb-lol-city .bcb-feature-card .bcb-body { padding: 18px; }
+    #bcb-lol-city .bcb-feature-card h3 { color: var(--bcb-blue); font-size: 19px; margin-bottom: 8px; }
+    #bcb-lol-city .bcb-feature-card p { color: #31485b; margin: 0; }
+
+    /* Trust cards + checklist */
+    #bcb-lol-city .bcb-trust-grid { display: grid; gap: 18px; grid-template-columns: repeat(12, minmax(0,1fr)); }
+    #bcb-lol-city .bcb-trust-card {
+      grid-column: span 12; padding: 20px; background: var(--bcb-white); border: 1px solid var(--bcb-border);
+      border-radius: var(--bcb-radius); box-shadow: var(--bcb-shadow);
+      transition: transform 0.18s var(--bcb-ease), box-shadow 0.18s var(--bcb-ease), border-color 0.18s var(--bcb-ease);
+    }
+    #bcb-lol-city .bcb-trust-card h3 { color: var(--bcb-navy); font-size: clamp(18px, 2vw, 22px); margin-bottom: 14px; }
+    #bcb-lol-city .bcb-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    #bcb-lol-city .bcb-checklist li {
+      position: relative; background: var(--bcb-sky); border: 1px solid var(--bcb-sky-line);
+      border-radius: var(--bcb-radius-sm); padding: 11px 14px 11px 40px; font-weight: 600; font-size: 14.5px; color: var(--bcb-ink);
+    }
+    #bcb-lol-city .bcb-checklist li::before {
+      content: ""; position: absolute; left: 14px; top: 50%; width: 7px; height: 12px;
+      border: solid var(--bcb-blue-600); border-width: 0 2.5px 2.5px 0; transform: translateY(-65%) rotate(45deg);
+    }
+
+    /* Reviews + map */
+    #bcb-lol-city .bcb-reviews-wrap {
+      margin-top: 4px; border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius);
+      background: var(--bcb-white); padding: 12px; overflow: hidden; width: 100%; min-width: 0; box-shadow: var(--bcb-shadow);
+    }
+    #bcb-lol-city .bcb-reviews-wrap * { box-sizing: border-box; min-width: 0; }
+    #bcb-lol-city .bcb-reviews-wrap { padding: 20px; }
+    #bcb-lol-city .bcb-rev-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 16px; color: var(--bcb-ink); font-size: 15px; }
+    #bcb-lol-city .bcb-rev-score { font-size: 22px; font-weight: 700; color: var(--bcb-navy); }
+    #bcb-lol-city .bcb-rev-stars { color: #f5a623; letter-spacing: 2px; font-size: 16px; line-height: 1; }
+    #bcb-lol-city .bcb-rev-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    #bcb-lol-city .bcb-rev-card { background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm); padding: 20px; display: flex; flex-direction: column; gap: 10px; margin: 0; }
+    #bcb-lol-city .bcb-rev-text { margin: 0; padding: 0; border: 0; flex: 1 1 auto; }
+    #bcb-lol-city .bcb-rev-text p { margin: 0; color: var(--bcb-ink); font-size: 15px; line-height: 1.55; font-style: normal; }
+    #bcb-lol-city .bcb-rev-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0; padding-top: 8px; border-top: 1px solid var(--bcb-border); }
+    #bcb-lol-city .bcb-rev-name { font-weight: 700; color: var(--bcb-navy); font-size: 14px; }
+    #bcb-lol-city .bcb-rev-date { color: var(--bcb-muted); font-size: 13px; }
+    #bcb-lol-city .bcb-rev-source { margin-left: auto; color: var(--bcb-blue); font-size: 12px; font-weight: 600; }
+    #bcb-lol-city .bcb-reviews-wrap .bcb-rev-more, #bcb-lol-city .bcb-reviews-wrap .bcb-rev-summary { max-width: none; } #bcb-lol-city .bcb-rev-more { margin: 16px 0 0; text-align: center; }
+    #bcb-lol-city .bcb-rev-more a { color: #1f5f8d; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    #bcb-lol-city .bcb-lead a { color: var(--bcb-white); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.7); text-underline-offset: 3px; }
+    #bcb-lol-city .bcb-lead a:hover { text-decoration-color: var(--bcb-white); }
+    #bcb-lol-city .bcb-lead a:focus-visible { outline: 2px solid #bfe1f8; outline-offset: 2px; border-radius: 2px; }
+    @media (max-width: 859px) { #bcb-lol-city .bcb-rev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { #bcb-lol-city .bcb-rev-grid { grid-template-columns: 1fr; } #bcb-lol-city .bcb-reviews-wrap { padding: 14px; } }
+    #bcb-lol-city .bcb-map-wrap {
+      border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius); overflow: hidden;
+      background: var(--bcb-white); box-shadow: var(--bcb-shadow);
+    }
+    #bcb-lol-city .bcb-map-wrap iframe { width: 100%; height: 340px; border: 0; display: block; }
+    #bcb-lol-city .bcb-map-cta { margin-top: 14px; text-align: center; }
+    #bcb-lol-city .bcb-map-cta .bcb-btn-primary { background: var(--bcb-navy); color: var(--bcb-white); box-shadow: var(--bcb-shadow); }
+    #bcb-lol-city .bcb-map-cta .bcb-btn { transition: transform 0.16s var(--bcb-ease), box-shadow 0.16s var(--bcb-ease); }
+
+    /* ---------- FAQ accordions ---------- */
+    #bcb-lol-city .bcb-faq-item {
+      background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm);
+      margin-bottom: 12px; box-shadow: var(--bcb-shadow); overflow: hidden;
+    }
+    #bcb-lol-city .bcb-faq-q {
+      list-style: none; cursor: pointer; display: flex; align-items: flex-start; gap: 14px; justify-content: space-between;
+      font-weight: 800; font-size: 1rem; color: var(--bcb-navy); margin: 0; padding: 16px 18px;
+      transition: background-color 0.16s var(--bcb-ease);
+    }
+    #bcb-lol-city .bcb-faq-q::-webkit-details-marker { display: none; }
+    #bcb-lol-city .bcb-faq-q::after {
+      content: ""; flex: 0 0 auto; width: 9px; height: 9px; margin-top: 6px;
+      border: solid var(--bcb-blue-600); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+      transition: transform 0.22s var(--bcb-ease);
+    }
+    #bcb-lol-city .bcb-faq-item[open] .bcb-faq-q { background: var(--bcb-sky); }
+    #bcb-lol-city .bcb-faq-item[open] .bcb-faq-q::after { transform: rotate(-135deg); }
+    #bcb-lol-city .bcb-faq-q:focus-visible { outline: 2px solid var(--bcb-blue-600); outline-offset: -2px; }
+    #bcb-lol-city .bcb-faq-panel { padding: 0 18px 16px; }
+    #bcb-lol-city .bcb-faq-a { margin: 0; color: #31485b; font-weight: 400; }
+    #bcb-lol-city .bcb-faq-item[open] .bcb-faq-panel { animation: bcbLolFaq 0.24s var(--bcb-ease); }
+    @keyframes bcbLolFaq { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+    #bcb-lol-city .bcb-feature-card a { color: #1f5f8d; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ---------- Hover (pointer devices only) ---------- */
+    @media (hover: hover) and (pointer: fine) {
+      #bcb-lol-city a.bcb-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -10px rgba(0,0,0,0.45); }
+      #bcb-lol-city .bcb-service-group:hover,
+      #bcb-lol-city .bcb-feature-card:hover,
+      #bcb-lol-city .bcb-trust-card:hover { transform: translateY(-3px); box-shadow: var(--bcb-shadow-hover); border-color: #cfe0f1; }
+      #bcb-lol-city .bcb-feature-card:hover img { transform: scale(1.045); }
+      #bcb-lol-city .bcb-chip-list a:hover { background: #dcecfb; border-color: #9fc7e8; transform: translateY(-2px); }
+      #bcb-lol-city .bcb-faq-q:hover { background: var(--bcb-sky); }
+    }
+    /* ---------- Press feedback ---------- */
+    #bcb-lol-city a.bcb-btn:active { transform: scale(0.97); }
+    #bcb-lol-city .bcb-chip-list a:active { transform: scale(0.96); }
+    #bcb-lol-city .bcb-faq-q:active { background: #e4f1fc; }
+
+    @media (min-width: 720px) {
+      #bcb-lol-city .bcb-service-group { grid-column: span 6; }
+      #bcb-lol-city .bcb-trust-card { grid-column: span 6; }
+      #bcb-lol-city .bcb-feature-card { grid-column: span 4; }
+    }
+    @media (max-width: 860px) {
+      #bcb-lol-city .bcb-hero { grid-template-columns: 1fr; gap: 22px; }
+      #bcb-lol-city .bcb-hero img { min-height: 220px; }
+    }
+    @media (max-width: 600px) {
+      #bcb-lol-city { padding: 0 10px 36px; }
+      #bcb-lol-city .bcb-hero { padding: 26px 18px; }
+      #bcb-lol-city .bcb-section { margin-top: 34px; padding-top: 34px; }
+      #bcb-lol-city .bcb-lead { font-size: 16px; }
+      #bcb-lol-city a.bcb-btn { flex: 1 1 auto; }
+      #bcb-lol-city .bcb-feature-card img { height: 190px; }
+      #bcb-lol-city .bcb-map-wrap iframe { height: 300px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #bcb-lol-city *, #bcb-lol-city *::before, #bcb-lol-city *::after {
+        transition: none !important; animation: none !important;
+      }
+      #bcb-lol-city .bcb-service-group:hover,
+      #bcb-lol-city .bcb-feature-card:hover,
+      #bcb-lol-city .bcb-trust-card:hover,
+      #bcb-lol-city a.bcb-btn:hover,
+      #bcb-lol-city .bcb-chip-list a:hover { transform: none; }
+      #bcb-lol-city .bcb-feature-card:hover img { transform: none; }
+    }

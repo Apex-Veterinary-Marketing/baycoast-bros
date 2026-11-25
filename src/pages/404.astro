@@ -1,21 +1,26 @@
 ---
-// Gets a PageHeaderBanner like every other page (2026-09-08) — not just for
-// consistency, the sitewide header relies on a dark hero/banner behind it
-// to render its default transparent+white-text state legibly; a page with
-// no banner would show transparent-white nav text over a plain white body.
+// Kadence's 404 template from baycoastbros.com. The live page also had a
+// WordPress search form; this static site has no search, so it links home instead.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeaderBanner from "../components/PageHeaderBanner.astro";
 ---
 
-<BaseLayout title="Page Not Found" noindex>
-  <PageHeaderBanner heading="404" />
-  <div class="not-found">
-    <p>Sorry, we couldn't find that page.</p>
-    <a href="/">Back to Home</a>
+<BaseLayout title="Page not found - Bay Coast Bros Exterior Solutions" noindex breadcrumb={false} bodyClass="error404" titleStyle="normal">
+  <div id="primary" class="content-area">
+    <div class="content-container site-container">
+      <div id="main" class="site-main">
+        <div class="content-wrap">
+          <section class="error">
+            <div class="page-content entry content-bg">
+              <div class="entry-content-wrap">
+                <header class="page-header">
+                  <h1 class="page-title">Oops! That page can&rsquo;t be found.</h1>
+                </header>
+                <p>It looks like nothing was found at this location. <a href="/">Go back to the homepage</a>.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
   </div>
 </BaseLayout>
-
-<style>
-  .not-found { max-width: 32rem; margin-inline: auto; padding: var(--space-2xl) var(--space-md); text-align: center; }
-  .not-found a { color: var(--main); font-weight: 600; }
-</style>

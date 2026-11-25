@@ -1,0 +1,60 @@
+---
+// Renders one content entry inside the Kadence page markup
+// (#primary > .content-container > … > .entry-content), exactly as WordPress did.
+// The entry body is the page's original HTML, so it goes in with set:html.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPageCss, type AnyPage } from "../lib/data/pages";
+
+export interface Props {
+  entry: AnyPage;
+  bodyClass?: string;
+}
+const { entry, bodyClass } = Astro.props;
+const d = entry.data;
+const isHome = entry.collection === "pages" && entry.id === "home";
+const extraCss = entry.id === "contact" ? "fluent-forms" : entry.id === "privacy-policy" ? "privacy-policy" : undefined;
+const webPage =
+  entry.id === "contact" ? { "@type": "ContactPage" } : entry.collection === "blog" ? { "@type": ["WebPage", "Article"] } : undefined;
+---
+
+<BaseLayout
+  title={d.titleTag}
+  description={d.metaDescription}
+  ogImage={d.ogImage}
+  ogType={entry.collection === "blog" ? "article" : "website"}
+  breadcrumb={isHome ? false : d.name}
+  webPage={webPage}
+  bodyClass={bodyClass}
+  titleStyle={d.showTitle ? "above" : "hide"}
+  pageCss={getPageCss(entry.id)}
+  extraCss={extraCss}
+  scripts={d.scripts}
+>
+  {d.showTitle && (
+    <section class="entry-hero page-hero-section entry-hero-layout-standard">
+      <div class="entry-hero-container-inner">
+        <div class="hero-section-overlay"></div>
+        <div class="hero-container site-container">
+          <header class="entry-header page-title title-align-inherit title-tablet-align-inherit title-mobile-align-inherit">
+            <h1 class="entry-title">{d.name}</h1>
+          </header>
+        </div>
+      </div>
+    </section>
+  )}
+  <div id="primary" class="content-area">
+    <div class="content-container site-container">
+      <div id="main" class="site-main">
+        <div class="content-wrap">
+          <article class="entry content-bg single-entry page type-page status-publish hentry">
+            <div class="entry-content-wrap">
+              <div class="entry-content single-content">
+                <Fragment set:html={entry.body} />
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

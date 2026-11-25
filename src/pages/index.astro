@@ -1,62 +1,9 @@
 ---
-// Homepage: Hero → About → Why Choose Us → testimonials → CTA band.
-// Placeholder section order; reorder per design.
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/Hero.astro";
-import Section from "../components/Section.astro";
-import FeatureSplit from "../components/FeatureSplit.astro";
-import TestimonialSlider from "../components/TestimonialSlider.astro";
-import CtaBand from "../components/CtaBand.astro";
-import { getSiteInfo } from "../lib/data/site";
-import { getAllTestimonials } from "../lib/data/testimonials";
-import bannerGeneric from "../assets/banner-generic.png";
-import thumbnailGeneric from "../assets/thumbnail-generic.png";
+// Homepage — content lives in src/content/pages/home.md.
+import PageEntry from "../components/PageEntry.astro";
+import { getHomePage } from "../lib/data/pages";
 
-const site = await getSiteInfo();
-const testimonials = await getAllTestimonials();
+const home = await getHomePage();
 ---
 
-<BaseLayout title={`${site.siteName} | Lorem Ipsum Dolor`} titleTemplate="full" description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.">
-  <Hero
-    eyebrow="Lorem ipsum"
-    heading={site.siteName}
-    subheading="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt."
-    ctaText={site.ctaLabel || "Get in Touch"}
-    ctaHref={site.ctaUrl || "/contact-us"}
-    secondaryCtaText="About Us"
-    secondaryCtaHref="/about"
-    image={bannerGeneric}
-  />
-
-  <div data-reveal>
-    <FeatureSplit heading="About Us" image={thumbnailGeneric} ctaText="Meet the Team" ctaHref="/about">
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
-    </FeatureSplit>
-  </div>
-
-  <div data-reveal>
-    <FeatureSplit heading="Why Choose Us" image={thumbnailGeneric} ctaText="Contact Us" ctaHref="/contact-us" reverse>
-      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-    </FeatureSplit>
-  </div>
-
-  <div data-reveal>
-    <Section tone="dark">
-      <h2 class="home-heading">Lorem Ipsum Dolor</h2>
-      <TestimonialSlider
-        testimonials={testimonials.map((t) => ({
-          name: t.data.name,
-          testimonial: t.data.testimonial,
-          image: t.data.image,
-          imageAltText: t.data.imageAltText,
-        }))}
-      />
-    </Section>
-  </div>
-
-  <CtaBand heading="Lorem ipsum dolor sit amet?" text="Consectetur adipiscing elit, sed do eiusmod tempor." />
-</BaseLayout>
-
-<style>
-  .home-heading { text-align: center; margin: 0 0 var(--space-lg); }
-</style>
+<PageEntry entry={home} bodyClass="home" />

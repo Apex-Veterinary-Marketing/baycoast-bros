@@ -1,0 +1,213 @@
+/* https://baycoastbros.com/hoa-property-management-window-cleaning/ — page styles, copied verbatim. */
+#bcb-hoa-pillar-page {
+      --bcb-navy: #0f2940;
+      --bcb-blue: #1e5b86;
+      --bcb-blue-600: #2773a6;
+      --bcb-sky: #eef6fd;
+      --bcb-sky-line: #d7e6f4;
+      --bcb-ink: #1d2730;
+      --bcb-muted: #5a6773;
+      --bcb-white: #ffffff;
+      --bcb-border: #e3ecf4;
+      --bcb-radius: 18px;
+      --bcb-radius-sm: 12px;
+      --bcb-shadow: 0 1px 2px rgba(15,41,64,0.05), 0 14px 30px -18px rgba(15,41,64,0.25);
+      --bcb-max: 1120px;
+      color: var(--bcb-ink);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      max-width: min(var(--bcb-max), 100vw);
+      margin: 0 auto;
+      padding: 0 16px 48px;
+      overflow-x: hidden;
+      width: 100%;
+      box-sizing: border-box;
+      display: block;
+    }
+    #bcb-hoa-pillar-page *, #bcb-hoa-pillar-page *::before, #bcb-hoa-pillar-page *::after { box-sizing: border-box; }
+    #bcb-hoa-pillar-page h1, #bcb-hoa-pillar-page h2, #bcb-hoa-pillar-page h3 { line-height: 1.2; margin: 0 0 10px; color: var(--bcb-navy); letter-spacing: -0.012em; }
+    #bcb-hoa-pillar-page h2 { font-size: clamp(24px, 3vw, 32px); }
+    #bcb-hoa-pillar-page h3 { font-size: 18px; }
+    #bcb-hoa-pillar-page p { margin: 0 0 12px; }
+    #bcb-hoa-pillar-page p:last-child { margin-bottom: 0; }
+    #bcb-hoa-pillar-page a { color: var(--bcb-blue); text-decoration: underline; text-decoration-color: rgba(30,91,134,0.35); text-underline-offset: 3px; }
+    #bcb-hoa-pillar-page a:hover { text-decoration-color: currentColor; }
+    #bcb-hoa-pillar-page img { display: block; max-width: 100%; }
+    #bcb-hoa-pillar-page ul, #bcb-hoa-pillar-page ol { margin: 0; padding: 0; list-style: none; }
+
+    /* ---------- Shared ---------- */
+    #bcb-hoa-pillar-page .bcb-section { margin-top: 56px; }
+    #bcb-hoa-pillar-page .bcb-kicker { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bcb-blue); margin-bottom: 8px; }
+    #bcb-hoa-pillar-page .bcb-sub { color: var(--bcb-muted); max-width: 64ch; margin-bottom: 22px; font-size: 16.5px; }
+    #bcb-hoa-pillar-page .bcb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 15.5px; line-height: 1; text-decoration: none; border: 2px solid transparent; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+    #bcb-hoa-pillar-page .bcb-btn:hover { transform: translateY(-1px); }
+    #bcb-hoa-pillar-page .bcb-btn-primary { background: var(--bcb-blue); color: var(--bcb-white); box-shadow: 0 10px 22px -12px rgba(30,91,134,0.7); }
+    #bcb-hoa-pillar-page .bcb-btn-primary:hover { background: var(--bcb-blue-600); color: var(--bcb-white); }
+    #bcb-hoa-pillar-page .bcb-btn-outline { background: var(--bcb-white); color: var(--bcb-navy); border-color: var(--bcb-sky-line); }
+    #bcb-hoa-pillar-page .bcb-btn-outline:hover { border-color: var(--bcb-blue); color: var(--bcb-blue); }
+    #bcb-hoa-pillar-page .bcb-btn-ghost { background: transparent; color: var(--bcb-white); border-color: rgba(255,255,255,0.45); }
+    #bcb-hoa-pillar-page .bcb-btn-ghost:hover { border-color: var(--bcb-white); color: var(--bcb-white); }
+    #bcb-hoa-pillar-page .bcb-photo { border-radius: var(--bcb-radius); overflow: hidden; box-shadow: var(--bcb-shadow); background: var(--bcb-sky); }
+    #bcb-hoa-pillar-page .bcb-photo img { width: 100%; height: 100%; object-fit: cover; }
+    #bcb-hoa-pillar-page .bcb-check li { position: relative; padding-left: 28px; margin: 0 0 9px; }
+    #bcb-hoa-pillar-page .bcb-check li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--bcb-sky); color: var(--bcb-blue); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* ---------- Hero: content left / photo right ---------- */
+    #bcb-hoa-pillar-page .bcb-hero { margin-top: 24px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding: 40px; border-radius: var(--bcb-radius); background: linear-gradient(135deg, #f6fafe 0%, var(--bcb-sky) 100%); border: 1px solid var(--bcb-sky-line); }
+    #bcb-hoa-pillar-page .bcb-hero h1 { font-size: clamp(30px, 4.2vw, 44px); margin-bottom: 14px; max-width: 18ch; }
+    #bcb-hoa-pillar-page .bcb-hero .bcb-lead { font-size: 18px; color: var(--bcb-ink); max-width: 54ch; margin-bottom: 22px; }
+    #bcb-hoa-pillar-page .bcb-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    #bcb-hoa-pillar-page .bcb-trust { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--bcb-muted); }
+    #bcb-hoa-pillar-page .bcb-trust li { display: inline-flex; align-items: flex-start; gap: 7px; }
+    #bcb-hoa-pillar-page .bcb-trust li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 7px; border-radius: 50%; background: var(--bcb-blue); }
+    #bcb-hoa-pillar-page .bcb-hero .bcb-photo { aspect-ratio: 4 / 5; max-height: 500px; position: relative; }
+    #bcb-hoa-pillar-page .bcb-hero .bcb-badge { position: absolute; left: 14px; bottom: 14px; background: var(--bcb-white); color: var(--bcb-navy); border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 700; box-shadow: var(--bcb-shadow); line-height: 1.25; }
+    #bcb-hoa-pillar-page .bcb-hero .bcb-badge span { display: block; color: var(--bcb-muted); font-weight: 500; font-size: 12px; }
+
+    /* ---------- Scope cards (4-up) ---------- */
+    #bcb-hoa-pillar-page .bcb-scope { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    #bcb-hoa-pillar-page .bcb-scope-card { background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm); padding: 22px 20px; border-top: 4px solid var(--bcb-blue); }
+    #bcb-hoa-pillar-page .bcb-scope-card h3 { font-size: 17px; }
+    #bcb-hoa-pillar-page .bcb-scope-card p { font-size: 15px; color: var(--bcb-muted); }
+
+    /* ---------- Program: photo left / numbered steps right ---------- */
+    #bcb-hoa-pillar-page .bcb-split { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; }
+    #bcb-hoa-pillar-page .bcb-split .bcb-photo { aspect-ratio: 4 / 3; max-height: 460px; }
+    #bcb-hoa-pillar-page .bcb-steps { counter-reset: step; display: grid; gap: 14px; margin-top: 6px; }
+    #bcb-hoa-pillar-page .bcb-step { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; }
+    #bcb-hoa-pillar-page .bcb-step::before { counter-increment: step; content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: var(--bcb-navy); color: var(--bcb-white); font-weight: 800; font-size: 15px; }
+    #bcb-hoa-pillar-page .bcb-step h3 { font-size: 17px; margin-bottom: 4px; }
+    #bcb-hoa-pillar-page .bcb-step p { font-size: 15px; color: var(--bcb-muted); }
+
+    /* ---------- Pricing (navy) ---------- */
+    #bcb-hoa-pillar-page .bcb-price-wrap { background: var(--bcb-navy); color: var(--bcb-white); border-radius: var(--bcb-radius); padding: 40px; }
+    #bcb-hoa-pillar-page .bcb-price-wrap h2, #bcb-hoa-pillar-page .bcb-price-wrap h3 { color: var(--bcb-white); }
+    #bcb-hoa-pillar-page .bcb-price-wrap .bcb-kicker { color: #9cc7ea; }
+    #bcb-hoa-pillar-page .bcb-price-wrap .bcb-sub { color: #c9dcec; }
+    #bcb-hoa-pillar-page .bcb-price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    #bcb-hoa-pillar-page .bcb-price-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--bcb-radius-sm); padding: 18px; }
+    #bcb-hoa-pillar-page .bcb-price-card h3 { font-size: 16.5px; margin-bottom: 6px; }
+    #bcb-hoa-pillar-page .bcb-price-card p { font-size: 14.5px; color: #d5e4f1; }
+    #bcb-hoa-pillar-page .bcb-quote-box { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; background: rgba(255,255,255,0.09); border-radius: var(--bcb-radius-sm); padding: 18px 20px; }
+    #bcb-hoa-pillar-page .bcb-quote-box p { margin: 0; font-size: 15.5px; color: #e6eff7; }
+    #bcb-hoa-pillar-page .bcb-quote-box a { color: var(--bcb-white); }
+
+    /* ---------- Why Bay Coast: owners photo with content underneath + review ---------- */
+    #bcb-hoa-pillar-page .bcb-proof { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 20px; align-items: stretch; }
+    #bcb-hoa-pillar-page .bcb-owners { border: 1px solid var(--bcb-sky-line); background: var(--bcb-sky); border-radius: var(--bcb-radius); overflow: hidden; }
+    #bcb-hoa-pillar-page .bcb-owners-photo { border-radius: 0; box-shadow: none; aspect-ratio: 4 / 3; }
+    #bcb-hoa-pillar-page .bcb-owners-body { padding: 18px 20px 20px; }
+    #bcb-hoa-pillar-page .bcb-owners-body h3 { font-size: 17px; margin-bottom: 10px; }
+    #bcb-hoa-pillar-page .bcb-owners-body li { font-size: 14.5px; color: var(--bcb-muted); margin-bottom: 7px; }
+    #bcb-hoa-pillar-page .bcb-why { display: grid; gap: 14px; align-content: center; }
+    #bcb-hoa-pillar-page .bcb-why-card { border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm); padding: 18px 20px; background: var(--bcb-white); }
+    #bcb-hoa-pillar-page .bcb-why-card h3 { font-size: 16.5px; margin-bottom: 4px; }
+    #bcb-hoa-pillar-page .bcb-why-card p { font-size: 15px; color: var(--bcb-muted); }
+    #bcb-hoa-pillar-page .bcb-review { border-radius: var(--bcb-radius-sm); border: 1px solid var(--bcb-sky-line); padding: 20px; background: var(--bcb-sky); }
+    #bcb-hoa-pillar-page .bcb-stars { color: #f4b400; letter-spacing: 2px; font-size: 18px; margin-bottom: 6px; }
+    #bcb-hoa-pillar-page .bcb-review blockquote { margin: 0 0 8px; font-size: 16px; line-height: 1.5; color: var(--bcb-ink); }
+    #bcb-hoa-pillar-page .bcb-review cite { font-style: normal; font-size: 14px; color: var(--bcb-muted); }
+    #bcb-hoa-pillar-page .bcb-reviews-wrap { margin-top: 22px; }
+
+    /* ---------- Spoke hub: 3-up link cards ---------- */
+    #bcb-hoa-pillar-page .bcb-hub-group { margin-top: 26px; }
+    #bcb-hoa-pillar-page .bcb-hub-group h3 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--bcb-muted); margin-bottom: 12px; }
+    #bcb-hoa-pillar-page .bcb-hub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    #bcb-hoa-pillar-page .bcb-hub-card { display: block; border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm); padding: 18px 18px 16px; background: var(--bcb-white); text-decoration: none; color: var(--bcb-ink); transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+    #bcb-hoa-pillar-page .bcb-hub-card:hover { border-color: var(--bcb-blue); box-shadow: var(--bcb-shadow); transform: translateY(-1px); }
+    #bcb-hoa-pillar-page .bcb-hub-card strong { display: block; color: var(--bcb-navy); font-size: 16.5px; margin-bottom: 4px; }
+    #bcb-hoa-pillar-page .bcb-hub-card span { display: block; font-size: 14.5px; color: var(--bcb-muted); }
+    #bcb-hoa-pillar-page .bcb-hub-card em { display: inline-block; font-style: normal; font-weight: 700; color: var(--bcb-blue); font-size: 14px; margin-top: 10px; }
+    #bcb-hoa-pillar-page .bcb-related { margin-top: 26px; padding: 20px 22px; border-radius: var(--bcb-radius-sm); background: var(--bcb-sky); border: 1px solid var(--bcb-sky-line); font-size: 15.5px; }
+
+    /* ---------- FAQ ---------- */
+    #bcb-hoa-pillar-page .bcb-faq-item { border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm); margin-bottom: 10px; background: var(--bcb-white); overflow: hidden; }
+    #bcb-hoa-pillar-page .bcb-faq-item[open] { border-color: var(--bcb-sky-line); box-shadow: var(--bcb-shadow); }
+    #bcb-hoa-pillar-page .bcb-faq-q { list-style: none; cursor: pointer; padding: 16px 52px 16px 20px; font-weight: 700; color: var(--bcb-navy); position: relative; font-size: 16.5px; }
+    #bcb-hoa-pillar-page .bcb-faq-q::-webkit-details-marker { display: none; }
+    #bcb-hoa-pillar-page .bcb-faq-q::after { content: "+"; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%; background: var(--bcb-sky); color: var(--bcb-blue); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; }
+    #bcb-hoa-pillar-page .bcb-faq-item[open] .bcb-faq-q::after { content: "–"; }
+    #bcb-hoa-pillar-page .bcb-faq-a { padding: 0 20px 18px; color: var(--bcb-muted); font-size: 15.5px; }
+
+    /* ---------- Service area ---------- */
+    #bcb-hoa-pillar-page .bcb-area { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    #bcb-hoa-pillar-page .bcb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    #bcb-hoa-pillar-page .bcb-chips li a, #bcb-hoa-pillar-page .bcb-chips li span { display: inline-block; background: var(--bcb-sky); border: 1px solid var(--bcb-sky-line); color: var(--bcb-navy); border-radius: 999px; padding: 6px 13px; font-size: 14px; font-weight: 600; text-decoration: none; }
+    #bcb-hoa-pillar-page .bcb-chips li a:hover { border-color: var(--bcb-blue); color: var(--bcb-blue); }
+    #bcb-hoa-pillar-page .bcb-nearby { font-size: 15px; color: var(--bcb-muted); }
+    #bcb-hoa-pillar-page .bcb-map-wrap { border-radius: var(--bcb-radius); overflow: hidden; border: 1px solid var(--bcb-border); box-shadow: var(--bcb-shadow); }
+    #bcb-hoa-pillar-page .bcb-map-wrap iframe { display: block; width: 100%; height: 320px; border: 0; }
+
+    /* ---------- Final CTA ---------- */
+    #bcb-hoa-pillar-page .bcb-final { margin-top: 56px; text-align: center; padding: 44px 32px; border-radius: var(--bcb-radius); background: linear-gradient(135deg, var(--bcb-blue) 0%, var(--bcb-navy) 100%); color: var(--bcb-white); }
+    #bcb-hoa-pillar-page .bcb-final h2 { color: var(--bcb-white); margin-bottom: 8px; }
+    #bcb-hoa-pillar-page .bcb-final .bcb-kicker { color: #9cc7ea; }
+    #bcb-hoa-pillar-page .bcb-final p { color: #d5e4f1; max-width: 56ch; margin: 0 auto 20px; }
+    #bcb-hoa-pillar-page .bcb-final .bcb-cta-row { justify-content: center; margin-bottom: 0; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      #bcb-hoa-pillar-page .bcb-scope, #bcb-hoa-pillar-page .bcb-price-grid { grid-template-columns: repeat(2, 1fr); }
+      #bcb-hoa-pillar-page .bcb-hub { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      #bcb-hoa-pillar-page .bcb-hero { grid-template-columns: 1fr; padding: 28px 22px; gap: 24px; }
+      #bcb-hoa-pillar-page .bcb-hero .bcb-photo { aspect-ratio: 4 / 3; max-height: 380px; }
+      #bcb-hoa-pillar-page .bcb-split { grid-template-columns: 1fr; gap: 22px; }
+      #bcb-hoa-pillar-page .bcb-split .bcb-photo { max-height: 340px; order: -1; }
+      #bcb-hoa-pillar-page .bcb-proof, #bcb-hoa-pillar-page .bcb-area { grid-template-columns: 1fr; }
+      #bcb-hoa-pillar-page .bcb-price-wrap { padding: 28px 22px; }
+      #bcb-hoa-pillar-page .bcb-quote-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      #bcb-hoa-pillar-page { padding-left: 12px; padding-right: 12px; }
+      #bcb-hoa-pillar-page .bcb-hero { padding: 22px 14px; }
+      #bcb-hoa-pillar-page .bcb-price-wrap { padding: 24px 14px; }
+      #bcb-hoa-pillar-page .bcb-price-card { padding: 16px 14px; }
+      #bcb-hoa-pillar-page .bcb-quote-box { padding: 16px 14px; }
+      #bcb-hoa-pillar-page .bcb-scope-card { padding: 18px 14px; }
+      #bcb-hoa-pillar-page .bcb-why-card { padding: 16px 14px; }
+      #bcb-hoa-pillar-page .bcb-review { padding: 16px 14px; }
+      #bcb-hoa-pillar-page .bcb-owners-body { padding: 16px 14px 18px; }
+      #bcb-hoa-pillar-page .bcb-hub-card { padding: 16px 14px 14px; }
+      #bcb-hoa-pillar-page .bcb-related { padding: 16px 14px; }
+      #bcb-hoa-pillar-page .bcb-faq-q { padding: 14px 46px 14px 14px; }
+      #bcb-hoa-pillar-page .bcb-faq-q::after { right: 12px; }
+      #bcb-hoa-pillar-page .bcb-faq-a { padding: 0 14px 16px; }
+      #bcb-hoa-pillar-page .bcb-final { padding: 28px 14px; }
+    }
+    @media (max-width: 700px) {
+      #bcb-hoa-pillar-page { padding-bottom: 32px; }
+      #bcb-hoa-pillar-page .bcb-section { margin-top: 44px; }
+      #bcb-hoa-pillar-page .bcb-scope, #bcb-hoa-pillar-page .bcb-price-grid, #bcb-hoa-pillar-page .bcb-hub { grid-template-columns: 1fr; }
+      #bcb-hoa-pillar-page .bcb-hero h1 { max-width: none; }
+      #bcb-hoa-pillar-page .bcb-btn { width: 100%; }
+    }
+.bcb-reviews-carousel { --bcb-rev-navy: var(--bcb-navy, #0f2940); --bcb-rev-blue: var(--bcb-blue, #1e5b86); --bcb-rev-sky: var(--bcb-sky, #eaf5ff); --bcb-rev-ink: var(--bcb-ink, #1d2730); --bcb-rev-muted: var(--bcb-muted, #5e6a75); --bcb-rev-white: var(--bcb-white, #ffffff); --bcb-rev-border: var(--bcb-border, #d8e4ef); max-width: 100%; }
+        .bcb-reviews-carousel .bcb-reviews-track-wrap { display: flex; align-items: center; gap: 10px; }
+        .bcb-reviews-carousel .bcb-reviews-viewport { flex: 1 1 0%; overflow: hidden; min-width: 0; width: 0; }
+        .bcb-reviews-carousel .bcb-reviews-track { display: flex; list-style: none; margin: 0; padding: 0; gap: 18px; transition: transform 0.35s cubic-bezier(0.23,1,0.32,1); }
+        .bcb-reviews-carousel .bcb-review-card { flex: 0 0 calc((100% - 36px) / 3); box-sizing: border-box; background: var(--bcb-rev-white); border: 1px solid var(--bcb-rev-border); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .bcb-reviews-carousel .bcb-review-stars { display: flex; gap: 2px; color: #f5a623; }
+        .bcb-reviews-carousel .bcb-review-text { margin: 0; color: var(--bcb-rev-ink); font-size: 15px; line-height: 1.55; flex: 1 1 auto; }
+        .bcb-reviews-carousel .bcb-review-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; padding-top: 6px; border-top: 1px solid var(--bcb-rev-border); }
+        .bcb-reviews-carousel .bcb-review-name { font-weight: 700; color: var(--bcb-rev-navy); font-size: 14px; }
+        .bcb-reviews-carousel .bcb-review-date { color: var(--bcb-rev-muted); font-size: 13px; }
+        .bcb-reviews-carousel .bcb-review-source { margin-left: auto; color: var(--bcb-rev-blue); font-size: 12px; font-weight: 600; }
+        .bcb-reviews-carousel .bcb-nav-btn { flex: 0 0 38px !important; width: 38px !important; height: 38px !important; min-width: 38px !important; max-width: 38px !important; padding: 0 !important; margin: 0 !important; border-radius: 50%; border: 1px solid var(--bcb-rev-border); background: var(--bcb-rev-white); color: var(--bcb-rev-navy); display: flex !important; align-items: center; justify-content: center; cursor: pointer; box-sizing: border-box !important; transition: background 0.2s ease, color 0.2s ease; }
+        .bcb-reviews-carousel .bcb-nav-btn:hover, .bcb-reviews-carousel .bcb-nav-btn:focus-visible { background: var(--bcb-rev-navy); color: var(--bcb-rev-white); outline: none; }
+        @media (max-width: 860px) {
+            .bcb-reviews-carousel .bcb-review-card { flex: 0 0 calc((100% - 18px) / 2); }
+        }
+        @media (max-width: 768px) {
+            .bcb-reviews-carousel .bcb-review-card { flex: 0 0 100%; }
+            .bcb-reviews-carousel .bcb-reviews-track-wrap {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas: "viewport viewport" "prev next";
+                gap: 12px;
+            }
+            .bcb-reviews-carousel .bcb-reviews-viewport { grid-area: viewport; width: auto; }
+            .bcb-reviews-carousel .bcb-nav-prev { grid-area: prev; justify-self: start; }
+            .bcb-reviews-carousel .bcb-nav-next { grid-area: next; justify-self: end; }
+        }
