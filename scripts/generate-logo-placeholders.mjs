@@ -15,22 +15,14 @@
  */
 import { writeFileSync } from "node:fs";
 
-const paw = (fill) => {
-  const s = 40; // mark box size
-  const cx = s / 2;
-  const padCy = s * 0.64, padRx = s * 0.235, padRy = s * 0.1875;
-  const toeRx = s * 0.094, toeRy = s * 0.125;
-  const toeCy = s * 0.3, spread = s * 0.19;
-  const toes = [-1.5, -0.5, 0.5, 1.5]
-    .map((i) => `<ellipse cx="${cx + i * spread}" cy="${toeCy + Math.abs(i) * s * 0.05}" rx="${toeRx}" ry="${toeRy}" fill="${fill}"/>`)
-    .join("");
-  return `<ellipse cx="${cx}" cy="${padCy}" rx="${padRx}" ry="${padRy}" fill="${fill}"/>${toes}`;
-};
+// Simple placeholder mark: a rounded square with a circle cut-out look.
+const mark = (fill) =>
+  `<rect x="2" y="4" width="32" height="32" rx="8" fill="${fill}"/><circle cx="18" cy="20" r="7" fill="none" stroke="${fill === "#FFFFFF" ? "#9CA3AF" : "#FFFFFF"}" stroke-width="3"/>`;
 
 function logoSvg(fill) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="40" viewBox="0 0 220 40">
-  <g>${paw(fill)}</g>
-  <text x="52" y="27" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="${fill}">PRACTICE NAME</text>
+  <g>${mark(fill)}</g>
+  <text x="52" y="27" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="${fill}">LOREM IPSUM</text>
 </svg>
 `;
 }

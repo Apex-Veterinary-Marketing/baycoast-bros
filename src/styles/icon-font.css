@@ -1,6 +1,5 @@
 /*
- * Agency icon font (IcoMoon export, provided 2026-09-08 — see
- * Skeleton-Build-Spec.md §6). Font files live in public/fonts/icomoon.*.
+ * Icon font (IcoMoon export). Font files live in public/fonts/icomoon.*.
  * Class names/codepoints below are copied verbatim from the real
  * style.css that shipped with the export — don't renumber or rename
  * these, they're tied to the compiled font's glyph table.
@@ -11,10 +10,8 @@
  *
  * Currently used: the six icon-social-* classes, via
  * src/lib/icons/social.ts's SOCIAL_ICON_CLASSES map (Header/Footer). The
- * rest (arrows, calendar/hours, call, check, location, mail, star, paw)
- * aren't wired into any component yet — real replacements for
- * MobileCallbar's placeholder inline-SVG icons if that's ever wanted, not
- * done here since only the social set was asked for this pass.
+ * rest (arrows, calendar/hours, call, check, location, mail, star) aren't
+ * wired into any component yet.
  */
 @font-face {
   font-family: "icomoon";
@@ -64,4 +61,3 @@
 .icon-star-empty:before { content: "\e916"; }
 .icon-star-half:before { content: "\e917"; }
 .icon-star:before { content: "\e918"; }
-.icon-paw:before { content: "\e919"; }

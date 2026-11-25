@@ -1,19 +1,11 @@
 ---
-// Generic section-background primitive — added 2026-09-21 (audit item A7)
-// so the four background tones every client design needs have one shared
-// place to live, instead of each page hand-rolling its own wrapper. Grounded
-// in the real V2.5 export's `.general-section` + `gray-bg`/`light-blue-bg`/
-// `dark-color-bg` modifiers (template-v2-5-*.css): those map to `soft`,
-// (an accent tint — not reproduced here, --main-soft already has a job
-// elsewhere) and `dark` below. `alt` has no direct analog in the static
-// export — it exists for the V2.55 tone that needs an actual background
-// image to make sense (a translucent dark scrim OVER a photo, not a flat
-// fill); until a real image is set behind it (client content, not yet
-// wired anywhere — see Plan.md item A4) it just renders as a plain dark
-// navy fill, which is a correct but unremarkable preview of it.
+// Generic section-background primitive: one shared place for the four
+// background tones (default, soft, dark, alt) instead of each page
+// hand-rolling its own wrapper. `alt` is a translucent dark scrim meant to
+// sit OVER a background image; without one it renders as a plain dark fill.
 //
 // NOT a wrapper for components that already manage their own background —
-// Hero, PageHeaderBanner, CtaBand, FeatureSplit, LocationSection all have
+// Hero, PageHeaderBanner, CtaBand, FeatureSplit all have
 // more specific layout needs and stay self-contained. Use Section for
 // plain content blocks that just need a container width + a tone.
 export interface Props {

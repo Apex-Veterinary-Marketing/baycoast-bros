@@ -1,7 +1,6 @@
 ---
-// Used by service-detail FAQs (services.faqs) and the site FAQ page.
-// Native <details>/<summary> — zero JS, same accessible pattern as Footer.
-// See Skeleton-Build-Spec.md §6 and §10 ("LLM data" — Q&A-shaped content).
+// Q&A accordion (the FAQ page). Native <details>/<summary> — zero JS, same
+// accessible pattern as Footer.
 export interface Props {
   faqs: { question: string; answer: string }[];
   heading?: string;

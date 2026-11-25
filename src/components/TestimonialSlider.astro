@@ -1,11 +1,8 @@
 ---
-// CMS-powered (testimonials collection, 2026-09-08 — was a hardcoded prop
-// array before that). Field names match the collection schema directly
-// (name/testimonial/image) rather than the earlier quote/author/source
-// naming. image is optional per testimonial — renders a circular avatar
-// above the quote when present, nothing extra when it isn't.
-// Plain vanilla JS (no framework), matching every other interactive
-// component in Skeleton. See Skeleton-Build-Spec.md §6.
+// CMS-powered (testimonials collection). Field names match the collection
+// schema directly (name/testimonial/image). image is optional per
+// testimonial — renders a circular avatar above the quote when present.
+// Plain vanilla JS (no framework), like every other interactive component.
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 

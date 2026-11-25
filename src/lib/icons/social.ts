@@ -26,23 +26,3 @@ export const SOCIAL_LABELS: Record<SocialIconKey, string> = {
   google: "Google",
 };
 
-// Review-platform icons for ReputationWidget's "leave a public review" stage.
-// Deliberately separate from SocialIconKey above — these are review-CTA
-// links (site.ts's googleReviewsLink/facebookReviewsLink/yelpReviewLink),
-// not social-profile links (the socialLinks collection) — see the
-// content.config.ts comment on that collection. Same icon font/source
-// either way, per the icon-font.css glyph list: icon-social-yelp already
-// exists in the font, just unused until now.
-export type ReviewPlatformKey = "google" | "facebook" | "yelp";
-
-export const REVIEW_ICON_CLASSES: Record<ReviewPlatformKey, string> = {
-  google: "icon-social-google",
-  facebook: "icon-social-facebook",
-  yelp: "icon-social-yelp",
-};
-
-export const REVIEW_LABELS: Record<ReviewPlatformKey, string> = {
-  google: "Google",
-  facebook: "Facebook",
-  yelp: "Yelp",
-};

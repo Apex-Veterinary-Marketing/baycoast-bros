@@ -1,4 +1,4 @@
-# Shared file (identical in every Skeleton site): LF in the repo and the working tree on
+# LF in the repo and the working tree on
 # every OS, so Windows checkouts stop showing CRLF-only changes.
 * text=auto eol=lf
 

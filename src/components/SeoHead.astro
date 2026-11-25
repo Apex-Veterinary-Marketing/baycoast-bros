@@ -3,8 +3,8 @@
 // a final title string, a real hex for theme-color). BaseLayout does the
 // resolving (canonical from Astro.url, title-template, OG image fallback
 // chain, --main parsed out of tokens.css) so this component stays a plain
-// props-in/tags-out mapping. See Skeleton-Build-Spec.md §9 for the schema
-// side of SEO; this is everything else in <head>.
+// props-in/tags-out mapping. Schema (JSON-LD) lives in
+// SchemaGraph; this is everything else in <head>.
 export interface Props {
   title: string; // final title, already suffixed — see BaseLayout
   description: string; // BaseLayout guarantees a non-empty fallback
@@ -24,11 +24,11 @@ const { title, description, canonical, ogImage, ogImageWidth, ogImageHeight, ogI
 <link rel="canonical" href={canonical} />
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-{/* Favicon — placeholder paw mark (scripts/generate-placeholder-assets.mjs).
+{/* Favicon — placeholder image mark (scripts/generate-placeholder-assets.mjs).
     REPLACE favicon.png (32×32), favicon.ico and apple-touch-icon.png (180×180)
-    in public/ with the client's files before launch; these tags stay as they
+    in public/ with the real files before launch; these tags stay as they
     are. There is deliberately no favicon.svg: browsers prefer an SVG icon, so
-    a leftover placeholder SVG would hide the client's PNG. */}
+    a leftover placeholder SVG would hide the real PNG. */}
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

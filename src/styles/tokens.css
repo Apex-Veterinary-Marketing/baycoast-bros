@@ -6,11 +6,11 @@
  *      `var(--token, fallback)`. Every value comes from this file.
  *   2. If a design needs a value that has no token, ADD the token here
  *      (with a one-line comment saying what it is for), then use it.
- *   3. Per-client re-skinning edits TIER 1 ONLY (plus fonts). Tiers 2-3 are
+ *   3. Per-project re-skinning edits TIER 1 ONLY (plus fonts). Tiers 2-3 are
  *      structure and normally stay as they are.
  *
  * Values below are the REFERENCE/EXAMPLE palette (a navy + teal brand), not
- * a default look to keep — replace Tier 1 per client from their logo.
+ * a default look to keep — replace Tier 1 per project from their logo.
  *
  * ---------------------------------------------------------------------------
  * TIER 1 — BASE COLLECTION
@@ -67,7 +67,7 @@
   --white-o85: #ffffffd9; /* white @85% — text on dark, glass panels */
   --main-o50: #16253c80; /* --main @50% — image scrims, tinted overlays */
   --main-soft-o50: #394b6580; /* --main-soft @50% */
-  --overlay-color: #00000080; /* black @50% — modal/hero scrim */
+  --overlay-color: #00000080; /* black @50% — hero/banner scrim */
   --shadow: #0000001a; /* black @10% — the shadow COLOR (see --shadow-* below) */
 
   /*
@@ -107,7 +107,7 @@
   --space-2xl: 4rem;
 
   /* Type */
-  --font-body: "Inter", system-ui, sans-serif; /* loaded by styles/fonts.css — per-client: swap both, see that file */
+  --font-body: "Inter", system-ui, sans-serif; /* loaded by styles/fonts.css — per-project: swap both, see that file */
   --font-heading: var(--font-body);
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
@@ -125,8 +125,6 @@
   --shadow-header: 0 1px 4px var(--shadow);
   --shadow-card: 0 1px 6px var(--shadow);
   --shadow-dropdown: 0 4px 12px var(--shadow);
-  --shadow-float: 0 2px 8px var(--shadow), 0 1px 3px var(--shadow); /* floating widgets: pills, raised call button */
-  --shadow-callbar: 0 -2px 8px var(--shadow); /* bar pinned to the bottom edge (shadow points up) */
 
   /* Containers */
   --container-max: 75rem;
@@ -135,45 +133,24 @@
   /*
    * Layout — dimensions other components depend on. Change here, not inline.
    * (Breakpoints can't be variables inside @media; they are the literals
-   * 900px (nav/callbar switch) and 767px (narrow) — see AGENTS.md.)
+   * 900px (mobile nav switch) and 767px (narrow) — see AGENTS.md.)
    */
   --header-height: 6.5rem; /* fixed header incl. utility bar; heroes pad by this */
-  --callbar-height: 5.5rem; /* mobile call bar; BaseLayout pads <main> by this */
   --logo-height: 2.5rem;
   --page-header-height: 16rem; /* PageHeaderBanner min-height */
-  --reviews-pill-left: 5.5em; /* ReviewsBand offset, sits right of the a11y button */
 
   /*
    * -------------------------------------------------------------------------
    * MOTION — used by src/styles/motion.css and any component transition.
-   * Timings taken from the real V2.5 build (0.15s / 0.2s / 0.3s were its
-   * actual transition durations). Reduced-motion is handled globally in
+   * Reduced-motion is handled globally in
    * motion.css — never re-implement it per component.
    * ---------------------------------------------------------------------- */
   --motion-duration-fast: 150ms; /* small state changes: color, opacity */
-  --motion-duration-base: 200ms; /* hovers, toggles (the V2.5 default) */
-  --motion-duration-slow: 300ms; /* larger hovers, menus, modals */
+  --motion-duration-base: 200ms; /* hovers, toggles */
+  --motion-duration-slow: 300ms; /* larger hovers, menus, dropdowns */
   --motion-duration-reveal: 600ms; /* scroll-reveal entrance */
   --motion-ease: cubic-bezier(0.4, 0, 0.2, 1); /* in-out; state changes */
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* decelerate; entrances */
   --motion-distance: 1.5rem; /* how far reveals travel */
   --motion-stagger: 80ms; /* delay step between staggered siblings */
-
-  /*
-   * -------------------------------------------------------------------------
-   * THIRD-PARTY BRAND COLORS — fixed by the platforms, NOT part of the
-   * client palette. Never re-skin these; they exist so component CSS has
-   * no literal colors.
-   * ---------------------------------------------------------------------- */
-  --brand-google: #eb4335;
-  --brand-facebook: #1877f2;
-  --brand-yelp: #d32323;
-  --star: #f5a623; /* review-star gold */
-
-  /* Fixed utility colors — same reasoning as the brand colors above: a
-     warning should read as "something needs attention" regardless of the
-     client's palette, so this is NOT derived from --main/--cta. */
-  --color-warning: #92400e; /* amber-800ish — warning text/icon */
-  --color-warning-bg: #fef3c7; /* amber-100ish — warning background */
-  --color-warning-code-bg: #00000014; /* black @8% — inline <code> highlight inside a warning */
 }

@@ -1,11 +1,8 @@
 ---
-// Homepage hero. Rebuilt 2026-09-08 to a full-bleed background-image
-// section (was a two-column flex layout) so the sitewide sticky header can
-// render transparent + white text over it, matching real visual ref
-// ref1.jpg: dark overlay over a full-bleed photo, min 60vh, centered white
-// text. Same overlay pattern as PageHeaderBanner (image optional — renders
-// on a solid dark background before real client imagery exists). See
-// Skeleton-Build-Spec.md §6.
+// Homepage hero: full-bleed background image with a dark overlay, min 60vh,
+// centered white text, so the sitewide fixed header can render transparent
+// + white over it. Same overlay pattern as PageHeaderBanner (image optional
+// — renders on a solid dark background without one).
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 

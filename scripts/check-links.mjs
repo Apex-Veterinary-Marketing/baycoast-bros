@@ -4,7 +4,7 @@
  * (or as part of `npm run verify`).
  *
  * Walks every .html file in dist/ and confirms each root-relative href/src
- * (/services/dental-care, /images/x.png, …) resolves to a file in dist/.
+ * (/about/lorem-ipsum, /images/x.png, …) resolves to a file in dist/.
  * External URLs, mailto:, tel:, data: and #anchors are ignored.
  *
  * Also checks that every tel: link on the site dials ONE number — the one

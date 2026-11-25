@@ -1,4 +1,4 @@
-// Rich-text fields (bio, bioShort, faqs.answer, etc. — see content.config.ts)
+// Rich-text fields (bio, bioShort, faq answer, etc. — see content.config.ts)
 // store HTML. Anywhere that HTML needs to feed a plain-text context — a
 // <meta name="description">, an og:description, or a JSON-LD "description"
 // string — needs it stripped first, or the tags leak straight into the

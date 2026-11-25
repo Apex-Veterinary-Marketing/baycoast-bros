@@ -1,8 +1,7 @@
 ---
-// Full-width call-to-action band. Generic/token-driven; not grounded in a
-// staged real-markup reference. See Skeleton-Build-Spec.md §6.
-// The button defaults to the site's booking action (site.bookingUrl /
-// bookingLabel) — pass ctaText/ctaHref only when a page needs another target.
+// Full-width call-to-action band. The button defaults to the site's primary
+// CTA (site.ctaUrl / ctaLabel) — pass ctaText/ctaHref only when a page needs
+// another target.
 import { getSiteInfo } from "../lib/data/site";
 
 export interface Props {
@@ -12,7 +11,7 @@ export interface Props {
   ctaHref?: string;
 }
 const site = await getSiteInfo();
-const { heading, text, ctaText = site.bookingLabel || "Book Now", ctaHref = site.bookingUrl || "/contact-us" } = Astro.props;
+const { heading, text, ctaText = site.ctaLabel || "Get in Touch", ctaHref = site.ctaUrl || "/contact-us" } = Astro.props;
 ---
 
 <section class="cta-band">

@@ -26,7 +26,7 @@ pnpm-debug.log*
 # Cloudflare wrangler local state
 .wrangler/
 
-# Client source material (copy docs, intake exports) — never commit it.
+# Source material (copy docs, exports) — never commit it.
 # Keep it in client-docs/ at the repo root (loose .docx/.pdf in the root too).
 /client-docs/
 /*.docx

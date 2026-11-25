@@ -1,21 +1,20 @@
-// Site-wide JSON-LD (Skeleton-Build-Spec.md §9, §14 item 8). BaseLayout puts
+// Site-wide JSON-LD. BaseLayout puts
 // these nodes on every page, plus the page's own WebPage + BreadcrumbList,
 // plus whatever the page passes in `schemaGraph`. Page nodes link to the
 // site nodes by @id instead of repeating business details.
 //
-//   WebSite    #website   (with a SearchAction → /search)
+//   WebSite    #website
 //   Business   #business  (@type from site.businessSchemaType; address,
-//                          areaServed, hours, sameAs, booking ReserveAction)
+//                          hours, sameAs)
 //
 // @id conventions (normalizeIds() turns them into absolute URLs):
 //   "#website" / "#business"   site entities → https://domain/#business
-//   "#service", "#faq", ...    page-scoped   → https://domain/services/x#service
-//   "/doctors/x#person"        another page's node → https://domain/doctors/x#person
+//   "#person", "#faq", ...     page-scoped   → https://domain/about/x#person
+//   "/about/x#person"          another page's node → https://domain/about/x#person
 // Page-scoped URLs drop the trailing slash so a reference from another page
 // matches the node's own @id exactly (the homepage keeps its root slash).
 import { getSiteInfo } from "../data/site";
 import { getAllSocialLinks } from "../data/socialLinks";
-import { BLOG_BASE } from "../data/blog";
 
 /** @ids that name site-wide entities; every other "#name" is page-scoped. */
 export const SITE_ENTITY_IDS = ["#website", "#business"];
@@ -27,25 +26,16 @@ export async function getSiteSchemaNodes(origin: URL): Promise<Record<string, an
   const site = await getSiteInfo();
   const abs = (path: string) => new URL(path, origin).href;
   const socials = (await getAllSocialLinks()).map((s) => s.data.link);
-  const reviewLinks = [site.googleReviewsLink, site.facebookReviewsLink, site.yelpReviewLink].filter((l): l is string => Boolean(l));
-  const areas = (site.serviceAreaOfCoverage || "").split(",").map((s) => s.trim()).filter(Boolean);
 
   const website = {
     "@type": "WebSite",
     "@id": "#website",
     url: abs("/"),
-    name: site.practiceName,
+    name: site.siteName,
     publisher: { "@id": "#business" },
     inLanguage: "en-US",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: { "@type": "EntryPoint", urlTemplate: `${abs("/search")}?q={search_term_string}` },
-      "query-input": "required name=search_term_string",
-    },
   };
 
-  // getSiteInfo() has already removed the street when it isn't public, so a
-  // hidden address never reaches schema; locality/region/ZIP still do.
   const address = clean({
     "@type": "PostalAddress",
     streetAddress: site.address,
@@ -56,9 +46,9 @@ export async function getSiteSchemaNodes(origin: URL): Promise<Record<string, an
   });
 
   const business = clean({
-    "@type": site.businessSchemaType || "VeterinaryCare",
+    "@type": site.businessSchemaType || "LocalBusiness",
     "@id": "#business",
-    name: site.practiceName,
+    name: site.siteName,
     description: site.businessDescription,
     url: abs("/"),
     logo: site.logoColor ? { "@type": "ImageObject", url: abs(site.logoColor) } : undefined,
@@ -67,16 +57,8 @@ export async function getSiteSchemaNodes(origin: URL): Promise<Record<string, an
     email: site.email,
     address: Object.keys(address).length > 1 ? address : undefined,
     hasMap: site.addressLink,
-    areaServed: areas.map((name) => ({ "@type": "City", name })),
     openingHoursSpecification: (site.openingHoursSpecification || []).map((h) => ({ "@type": "OpeningHoursSpecification", ...h })),
-    sameAs: [...new Set([...socials, ...reviewLinks])],
-    potentialAction: site.bookingUrl
-      ? {
-          "@type": "ReserveAction",
-          name: site.bookingLabel,
-          target: { "@type": "EntryPoint", urlTemplate: abs(site.bookingUrl) },
-        }
-      : undefined,
+    sameAs: [...new Set(socials)],
   });
 
   return [website, business];
@@ -84,12 +66,7 @@ export async function getSiteSchemaNodes(origin: URL): Promise<Record<string, an
 
 /** Breadcrumb names (and targets, for segments with no page of their own) per URL segment. */
 const SEGMENTS: Record<string, { name: string; href?: string }> = {
-  services: { name: "Services" },
-  "services-categories": { name: "Services", href: "/services" },
-  [BLOG_BASE.slice(1)]: { name: "Blog" },
-  "blog-categories": { name: "Blog", href: BLOG_BASE },
-  doctors: { name: "Meet the Team", href: "/meet-the-team" },
-  staff: { name: "Meet the Team", href: "/meet-the-team" },
+  about: { name: "About" },
 };
 
 export function buildBreadcrumb(pathname: string, pageName: string, origin: URL) {

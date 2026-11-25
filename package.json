@@ -1,5 +1,5 @@
 {
-  "name": "skeleton",
+  "name": "baycoast-bros",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -14,10 +14,7 @@
     "check:tokens": "node scripts/check-tokens.mjs",
     "test:palette": "node scripts/test-palette.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "check:posts": "node scripts/check-posts.mjs",
-    "test:publish": "node --test scripts/publish-from-issue.test.mjs",
-    "check:launch": "node scripts/check-launch.mjs",
-    "verify": "astro check && npm run check:posts && npm run test:publish && npm run check:tokens && npm run test:palette && astro build && npm run check:links"
+    "verify": "astro check && npm run check:tokens && npm run test:palette && astro build && npm run check:links"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
@@ -29,7 +26,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
-    "js-yaml": "^4.3.2",
     "typescript": "^6.0.3"
   }
 }

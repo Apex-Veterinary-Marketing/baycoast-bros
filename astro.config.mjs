@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { siteInfo } from './src/data/site.ts';
 
 // The domain lives in exactly one place: src/data/site.ts's `url` field (the
-// per-client config singleton). Astro needs it statically at config time to
+// per-project config singleton). Astro needs it statically at config time to
 // build canonical URLs, OG/Twitter tags, and the sitemap (see integrations
 // below) — so it's imported here rather than duplicated as a separate env
 // var or hard-coded string. Update site.ts, not this file, to change domains.
@@ -21,9 +21,7 @@ import { siteInfo } from './src/data/site.ts';
 const siteUrl = (process.env.SITE_URL || siteInfo.url || '').replace(/\/$/, '');
 
 // /sitemap.xml — generated on every build, so it is always current: a new page
-// or a newly published blog post is in it as soon as that build deploys (every
-// push to main, plus the weekly scheduled-publish rebuild). Nothing to update
-// by hand. @astrojs/sitemap lists every built route in sitemap-index.xml +
+// is in it as soon as that build deploys. Nothing to update by hand. @astrojs/sitemap lists every built route in sitemap-index.xml +
 // sitemap-N.xml; this step merges them into one standard /sitemap.xml and drops
 // any page that is noindex or only a redirect, reading the built HTML itself.
 // `npm run check:links` fails the build if the sitemap and the pages disagree.

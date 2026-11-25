@@ -1,15 +1,52 @@
 ---
+// Placeholder Terms of Use — lorem ipsum, replace with real legal copy per project.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeaderBanner from "../components/PageHeaderBanner.astro";
+import { getSiteInfo } from "../lib/data/site";
+import { phoneHref } from "../lib/utils/phone";
+
+const site = await getSiteInfo();
+const effectiveDate = "[Month DD, YYYY]";
 ---
 
-<BaseLayout title="Terms of Use" description="Terms of use for this website.">
-  <PageHeaderBanner heading="Terms of Use" />
-  <div class="page-section">
-    <p>Terms of use content goes here — replace with real legal copy per client.</p>
-  </div>
+<BaseLayout title="Terms of Use" description="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
+  <PageHeaderBanner eyebrow="Legal" heading="Terms of Use" />
+  <section class="legal">
+    <div class="legal__body">
+      <p class="legal__effective">Effective {effectiveDate}</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+      <h2>Lorem Ipsum Dolor</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+      <h2>Sit Amet Consectetur</h2>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <ul>
+        <li>Lorem ipsum dolor sit amet</li>
+        <li>Consectetur adipiscing elit</li>
+        <li>Sed do eiusmod tempor incididunt</li>
+      </ul>
+
+      <h2>Adipiscing Elit</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+      <h2>Sed Do Eiusmod</h2>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+      <h2>Contact Us</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit:</p>
+      <address class="legal__contact">
+        <strong>{site.siteName}</strong><br />
+        {site.address && <>{site.address}<br /></>}{site.addressLine2 && <>{site.addressLine2}<br /></>}
+        {site.phoneNumber && <>Phone: <a href={phoneHref(site)}>{site.phoneNumber}</a><br /></>}
+        {site.email && <>Email: <a href={`mailto:${site.email}`}>{site.email}</a></>}
+      </address>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .page-section { max-width: 40rem; margin-inline: auto; padding: var(--space-xl) var(--space-md); }
+  .legal { max-inline-size: var(--container-max-narrow); margin-inline: auto; padding: var(--space-xl) var(--space-md); }
+  .legal__effective { color: var(--text-muted); }
+  .legal__contact { padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--solid-bg); border-inline-start: 2px solid var(--cta); font-style: normal; line-height: 1.8; }
 </style>

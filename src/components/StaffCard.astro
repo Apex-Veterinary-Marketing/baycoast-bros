@@ -1,8 +1,5 @@
 ---
-// CMS-powered. Listing-page card (e.g. Meet the Team). Staff's real
-// Webflow schema has no bioShort (see content.config.ts) so this card
-// shows position instead, generalized from the staff detail page's real
-// image/name pattern (detail_staff.html). See Skeleton-Build-Spec.md §6.
+// CMS-powered. Listing card on /about; links to /about/<staff member>.
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
@@ -12,7 +9,7 @@ export interface Props {
 const { staffMember } = Astro.props;
 ---
 
-<a class="staff-card" href={`/staff/${staffMember.id}`}>
+<a class="staff-card" href={`/about/${staffMember.id}`}>
   {staffMember.data.image && (
     <Image src={staffMember.data.image} alt={staffMember.data.imageAltText || staffMember.data.name} class="staff-card__image" />
   )}

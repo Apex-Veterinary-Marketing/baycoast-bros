@@ -1,19 +1,19 @@
 ---
-// Aggregates every service's FAQs into one site-wide FAQ page, since
-// Skeleton has no separate "site FAQs" collection — services already
-// model FAQs (content.config.ts: services.faqs) and that's the richest
-// source of real Q&A content a client will have. See Skeleton-Build-Spec.md
-// §10 ("LLM data" — favor Q&A-shaped content).
+// Site FAQ page — entries live in src/content/faqs/. Emits a FAQPage node.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeaderBanner from "../components/PageHeaderBanner.astro";
 import FaqAccordion from "../components/FaqAccordion.astro";
-import { getAllServices } from "../lib/data/services";
+import { getAllFaqs } from "../lib/data/faqs";
+import { stripHtml } from "../lib/utils/stripHtml";
 
-const services = await getAllServices();
-const faqs = services.flatMap((s) => s.data.faqs);
+const faqs = (await getAllFaqs()).map((f) => f.data);
 ---
 
-<BaseLayout title="FAQs" description="Frequently asked questions.">
+<BaseLayout
+  title="FAQ"
+  description="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+  webPage={{ "@type": ["WebPage", "FAQPage"], mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: stripHtml(f.answer) } })) }}
+>
   <PageHeaderBanner heading="Frequently Asked Questions" />
   <div class="page-section">
     <FaqAccordion faqs={faqs} />

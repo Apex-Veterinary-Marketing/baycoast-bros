@@ -2,7 +2,7 @@
  * MOTION LAYER — opt-in, design-neutral animation primitives.
  *
  * Nothing here changes a page until an element opts in with a data
- * attribute, so a client design decides WHERE motion happens; this file
+ * attribute, so a design decides WHERE motion happens; this file
  * decides HOW (timings/easing come from the --motion-* tokens in
  * tokens.css — never write a literal duration or cubic-bezier).
  *
@@ -69,7 +69,7 @@
   [data-hover="scale"]:hover,
   [data-hover="scale"]:focus-visible { transform: scale(1.04); }
 
-  /* Animated underline (the V2.5 nav-link line effect). Inline links only. */
+  /* Animated underline. Inline links only. */
   [data-hover="underline"] {
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;

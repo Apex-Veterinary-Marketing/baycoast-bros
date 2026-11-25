@@ -1,17 +1,10 @@
 ---
-// Wires every page together: SEO head, optional schema graph, the fixed
-// header/footer/callbar chrome, and the two globally-mounted modals
-// (site-wide contact form, reputation widget) that any page can trigger
-// via data-modal-target. See Skeleton-Build-Spec.md §6.
+// Wires every page together: SEO head, schema graph, motion layer, and the
+// fixed header/footer chrome.
 import SeoHead from "../components/SeoHead.astro";
 import SchemaGraph from "../components/SchemaGraph.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import MobileCallbar from "../components/MobileCallbar.astro";
-import Modal from "../components/Modal.astro";
-import GravityFormEmbed from "../components/GravityFormEmbed.astro";
-import ReputationWidget from "../components/ReputationWidget.astro";
-import AccessibilityWidget from "../components/AccessibilityWidget.astro";
 import MotionLayer from "../components/MotionLayer.astro";
 import { getSiteSchemaNodes, buildBreadcrumb, normalizeIds } from "../lib/schema/organization";
 import { getImage } from "astro:assets";
@@ -36,16 +29,15 @@ export interface Props {
   title: string; // page-specific title segment (e.g. "Contact Us") unless titleTemplate="full"
   description?: string; // falls back to a generic sentence if omitted — real copy is a launch task, not a build one
   canonical?: string; // override; default is Astro.url resolved against the configured domain — pages don't need to set this
-  ogImage?: ImageMetadata | string; // page-specific social image (e.g. a blog post's or service's cover); falls back to public/og-default.png
+  ogImage?: ImageMetadata | string; // page-specific social image (e.g. a detail page's cover); falls back to public/og-default.png
   ogType?: "website" | "article";
   ogImageAlt?: string; // alt text for the social image (collection pages pass their feature image's alt)
-  /** "page" (default): title becomes "{title} | {practiceName}" (omitted if that exceeds 60 chars, per the
-   *  agency's webflow-prelaunch-meta skill — never truncated). "full": use `title` exactly as given
-   *  (the homepage composes its own brand-first title, e.g. "{practiceName} | Veterinary Care"). */
+  /** "page" (default): title becomes "{title} | {siteName}" (suffix omitted if that exceeds 60 chars —
+   *  never truncated). "full": use `title` exactly as given (the homepage composes its own brand-first title). */
   titleTemplate?: "page" | "full";
   noindex?: boolean;
-  schemaGraph?: Record<string, any>[]; // page-specific nodes, see Skeleton-Build-Spec.md §9
-  /** Merged into this page's WebPage node, e.g. { "@type": "AboutPage" } or { mainEntity: { "@id": "#service" } }. */
+  schemaGraph?: Record<string, any>[]; // page-specific JSON-LD nodes
+  /** Merged into this page's WebPage node, e.g. { "@type": "AboutPage" } or { "@type": "ContactPage" }. */
   webPage?: Record<string, any>;
   /** Breadcrumb label for this page (defaults to `title`); false = no breadcrumb. */
   breadcrumb?: string | false;
@@ -57,7 +49,7 @@ const site = await getSiteInfo();
 // Title: see the Props doc comment above for the two modes.
 const finalTitle = (() => {
   if (titleTemplate === "full") return title;
-  const withSuffix = `${title} | ${site.practiceName}`;
+  const withSuffix = `${title} | ${site.siteName}`;
   return withSuffix.length <= 60 ? withSuffix : title;
 })();
 
@@ -71,9 +63,8 @@ const toAbsolute = (path: string) => new URL(path, siteOrigin).href;
 // out. No page needs to pass this in normal use.
 const canonicalUrl = canonical ?? toAbsolute(Astro.url.pathname);
 
-// OG/Twitter image: a page's own cover image (blog post, service) if given,
-// else the sitewide placeholder — see public/og-default.png (swap that file
-// in place per client; no code change needed, per direct instruction).
+// OG/Twitter image: a page's own cover image if given, else the sitewide
+// placeholder — public/og-default.png (swap that file in place per project).
 // A collection page's cover (ImageMetadata) is cropped to the 1200×630
 // social-card size as a JPEG instead of sharing the raw full-size photo.
 const ogCrop = ogImage && typeof ogImage !== "string"
@@ -81,7 +72,7 @@ const ogCrop = ogImage && typeof ogImage !== "string"
   : undefined;
 const resolvedOgImage = toAbsolute(ogCrop?.src ?? (typeof ogImage === "string" ? ogImage : "/og-default.png"));
 const ogImageSize = ogCrop || !ogImage ? { width: 1200, height: 630 } : undefined;
-const resolvedOgImageAlt = ogImageAlt ?? (ogImage ? undefined : site.practiceName);
+const resolvedOgImageAlt = ogImageAlt ?? (ogImage ? undefined : site.siteName);
 
 // Preview build: SITE_URL (astro.config.mjs) points the build at a host other
 // than the production domain, e.g. the workers.dev address before DNS moves.
@@ -95,11 +86,8 @@ const isPreviewBuild = !!site.url && siteOrigin.origin !== new URL(site.url).ori
 // regex is enough; no need for the fuller resolver in scripts/lib/palette.mjs.
 const themeColor = tokensRaw.match(/--main:\s*(#[0-9a-fA-F]{3,8})/)?.[1];
 
-// Description: every page ships with SOME description — real per-page copy
-// is a launch-time content task (see Plan.md §8, B1), not something to
-// generate here, but a page shipping with none at all is a worse default.
-const finalDescription =
-  description?.trim() || `${site.practiceName} — compassionate veterinary care${site.cityState ? ` in ${site.cityState}` : ""}.`;
+// Description: every page ships with SOME description, even before real copy.
+const finalDescription = description?.trim() || `${site.siteName} — lorem ipsum dolor sit amet.`;
 
 // JSON-LD: site-wide nodes (WebSite, Business — see lib/schema/organization.ts)
 // + this page's WebPage + BreadcrumbList + the page's own nodes, with every
@@ -155,13 +143,6 @@ const graph = normalizeIds(
       <slot />
     </main>
     <Footer />
-    <MobileCallbar />
-
-    <Modal id="contact-modal">
-      <GravityFormEmbed formId="contact" context="modal" heading="Contact Us" />
-    </Modal>
-    <ReputationWidget />
-    <AccessibilityWidget />
 
     <style is:global>
       :root { box-sizing: border-box; }
@@ -184,8 +165,6 @@ const graph = normalizeIds(
          two (404 included) — a page that didn't would render its content
          under the fixed header. */
       main { padding-block-start: 0; padding-block-end: 0; }
-      @media (max-width: 900px) { main { padding-block-end: var(--callbar-height); } }
-      body.has-open-modal { overflow: hidden; }
 
       .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
       .skip-link { position: absolute; inset-inline-start: -999px; inset-block-start: 0; z-index: 200; background: var(--main); color: var(--on-main); padding: var(--space-sm) var(--space-md); }

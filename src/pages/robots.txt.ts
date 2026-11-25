@@ -2,7 +2,6 @@
 // always points at the real domain configured in src/data/site.ts — a
 // static file can't interpolate that. The build writes /sitemap.xml (see
 // singleSitemap in astro.config.mjs); this just points at it.
-// See Skeleton-Build-Spec.md §10.
 import type { APIRoute } from "astro";
 import { siteInfo } from "../data/site";
 

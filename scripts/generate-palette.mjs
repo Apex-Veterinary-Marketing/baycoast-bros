@@ -5,7 +5,7 @@
  *   npm run palette -- --main "#16253c" --cta "#008585"            # print only
  *   npm run palette -- --main "#16253c" --cta "#008585" --write    # update tokens.css
  *
- * Input: the client's two brand colors (from the logo). Output: the whole
+ * Input: the project's two brand colors (from the logo). Output: the whole
  * Tier 1 "Base" variable collection. Shade rules for main/cta are the agency's
  * webflow-prelaunch-colors skill; the additions (text, text-muted, solid-bg,
  * base-bg, alt-bg) and the contrast guarantee live in scripts/lib/generate.mjs.
