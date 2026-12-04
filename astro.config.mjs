@@ -56,8 +56,20 @@ const singleSitemap = {
   },
 };
 
+// Retired WordPress URLs. public/_redirects is the one list: Cloudflare answers
+// it with real 301s; GitHub Pages ignores _redirects, so the same rules also
+// become Astro meta-refresh pages. `/x` and `/x/` are one page.
+/** @type {Record<string, string>} */
+const REDIRECTS = {};
+for (const line of fs.readFileSync('public/_redirects', 'utf8').split('\n')) {
+  const [from, to] = line.trim().split(/\s+/);
+  if (!from || from.startsWith('#') || !to) continue;
+  REDIRECTS[from.replace(/(.)\/$/, '$1')] = to;
+}
+
 export default defineConfig({
   site: siteUrl,
+  redirects: REDIRECTS,
   // sitemap() lists every route; singleSitemap turns that into /sitemap.xml,
   // which robots.txt (src/pages/robots.txt.ts) points to.
   integrations: [sitemap(), singleSitemap],

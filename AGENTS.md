@@ -104,11 +104,25 @@ OG tags, robots.txt and sitemap.xml derive from it. A preview build with `SITE_U
 `noindex` and disallowed in robots.txt. Each page also keeps the JSON-LD the WordPress page carried in its
 body (service schema). `BaseLayout` adds the site graph (WebSite + LocalBusiness + WebPage + breadcrumb).
 
-## Deploy (Cloudflare Workers)
+## Deploy
 
-`wrangler.jsonc` `name` = `baycoast-bros`, static assets from `./dist`, `_redirects` honoured. Workers
-Builds: build `npm run build`, deploy `npx wrangler deploy`. The largest file is a 17 MB video, under the
-25 MiB per-file asset limit.
+The repo is **public** (GitHub Pages on the org's Free plan needs that; don't make it private).
+
+**GitHub Pages** (`.github/workflows/deploy-pages.yml`, Settings → Pages → Source "GitHub Actions"):
+every push to main builds, runs `check:links` and deploys. Without a custom domain it is a noindexed
+preview at https://apex-veterinary-marketing.github.io/baycoast-bros/: `SITE_URL` is set to github.io and
+`scripts/pages-base-path.mjs` prefixes every root-relative URL with `/baycoast-bros` (HTML, CSS, and the
+page links inside `public/js/bcb-*.js`). When you write a new root-relative URL in a new attribute or
+script, check that the script still catches it. Once the custom domain is added in Settings → Pages,
+the same workflow builds production from `site.ts` `url` automatically.
+
+Pages can't send real 301s, so `astro.config.mjs` also turns `public/_redirects` into meta-refresh pages
+(Cloudflare still answers `_redirects` with 301s). Keep `public/_redirects` as the single list.
+
+**Cloudflare Workers** (still connected): `wrangler.jsonc` `name` = `baycoast-bros`, static assets from
+`./dist`, `_redirects` honoured. Workers Builds: build `npm run build`, deploy `npx wrangler deploy`,
+build variable `SITE_URL` = the workers.dev address (noindex preview). The largest file is a 17 MB video,
+under the 25 MiB per-file asset limit.
 
 ## Gotchas
 

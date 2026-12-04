@@ -1,0 +1,66 @@
+# Builds the site and publishes dist/ to GitHub Pages on every push to main.
+# Needs Settings → Pages → Source: "GitHub Actions" (and a public repo while the
+# org is on GitHub Free). "Run workflow" in the Actions tab re-publishes on demand.
+#
+# Two modes, picked automatically from the Pages settings:
+# - No custom domain yet (served at apex-veterinary-marketing.github.io/baycoast-bros/):
+#   preview build. SITE_URL points canonicals/sitemap at github.io, every page
+#   is noindex, robots.txt disallows all, and links get the /baycoast-bros prefix.
+# - Custom domain set in Settings → Pages: production build from site.ts `url`
+#   (https://baycoastbros.com).
+#
+# A failed build never deploys, so the site keeps its last good version.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a queued one waits rather than cancelling a running one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          # Only while there's no custom domain (base_path is "/<repo>").
+          SITE_URL: ${{ steps.pages.outputs.base_path != '' && steps.pages.outputs.base_url || '' }}
+      - name: Check links and sitemap
+        run: npm run check:links
+      - name: Serve under /<repo>/ (no custom domain yet)
+        if: steps.pages.outputs.base_path != ''
+        run: node scripts/pages-base-path.mjs "${{ steps.pages.outputs.base_path }}" dist
+      - name: No Jekyll processing
+        run: touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
