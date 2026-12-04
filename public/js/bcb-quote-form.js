@@ -4,9 +4,10 @@
  *  - shows the follow-up option groups for the chosen service (Fluent's
  *    conditional logic, same rules as the live form)
  *  - required-field validation with Fluent's inline error markup
- *  - submits to the form's `action` URL as a normal POST. Until a real form
- *    endpoint is set in src/content/pages/contact.md, submitting shows an error
- *    and sends nothing.
+ *  - submits to Gravity Forms form 1283 (the form's `action` in
+ *    src/content/pages/contact.md is its REST submissions URL) and shows the
+ *    success message, or Gravity Forms' validation errors next to the fields.
+ *    With an empty `action`, submitting shows an error and sends nothing.
  */
 (function () {
   var form = document.getElementById("fluentform_3");
@@ -106,9 +107,19 @@
     }
     var button = form.querySelector(".ff-btn-submit");
     if (button) button.classList.add("ff-working", "disabled");
-    fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+    fetch(endpoint, { method: "POST", body: toGravityForms(), headers: { Accept: "application/json" } })
       .then(function (res) {
-        if (!res.ok) throw new Error(String(res.status));
+        return res.json().catch(function () { return {}; }).then(function (data) {
+          if (res.ok && data.is_valid !== false) return data;
+          // Gravity Forms validation errors come back keyed by field id.
+          var messages = data.validation_messages || {};
+          Object.keys(messages).forEach(function (id) {
+            if (GF_NAME[id]) setError(GF_NAME[id], messages[id]);
+          });
+          throw new Error(String(res.status));
+        });
+      })
+      .then(function () {
         var done = document.createElement("div");
         done.className = "ff-message-success";
         done.setAttribute("role", "status");
@@ -120,4 +131,44 @@
         showStack("Sorry, something went wrong sending your request. Please call or text (813) 407-1210.");
       });
   });
+
+  // Gravity Forms form 1283 ("Bay Coast Bros Exterior Solutions - Free Quote
+  // Request") on onboarding.apexveterinarymarketing.com. The form's `action` is
+  // that form's REST submissions endpoint, which takes input_<field id> values.
+  // Checkbox options post as input_<field>_<n>, where n skips multiples of 10
+  // (Gravity Forms numbering). If a field is added or reordered in Gravity
+  // Forms, update this map.
+  var GF_FIELDS = {
+    first_name: 1, last_name: 2, email: 3, phone: 4, address: 5, service_needed: 6,
+    "window_options[]": 7, "pressure_options[]": 8, "paver_options[]": 9, "bonus_options[]": 10,
+    message: 11, sms_consent: 12,
+  };
+  var PAGE_URL_FIELD = 13;
+  var GF_NAME = {};
+  Object.keys(GF_FIELDS).forEach(function (name) { GF_NAME[GF_FIELDS[name]] = name.replace("[]", ""); });
+
+  function choiceNumber(index) {
+    var n = 0;
+    for (var i = 0; i <= index; i++) { n++; if (n % 10 === 0) n++; }
+    return n;
+  }
+
+  function toGravityForms() {
+    var body = new URLSearchParams();
+    Object.keys(GF_FIELDS).forEach(function (name) {
+      var id = GF_FIELDS[name];
+      var inputs = form.querySelectorAll('[name="' + name + '"]');
+      if (!inputs.length) return;
+      if (inputs[0].type === "checkbox") {
+        Array.prototype.forEach.call(inputs, function (input, i) {
+          if (input.checked) body.append("input_" + id + "_" + choiceNumber(i), input.value);
+        });
+      } else {
+        var v = value(name);
+        if (v) body.append("input_" + id, v);
+      }
+    });
+    body.append("input_" + PAGE_URL_FIELD, location.href);
+    return body;
+  }
 })();

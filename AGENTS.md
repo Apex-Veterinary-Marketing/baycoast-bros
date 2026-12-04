@@ -63,9 +63,14 @@ The 24 WordPress "service near <city>" pages were dropped (one page per service)
 ## Contact form
 
 `/contact/` keeps the Fluent Forms markup and styling. `public/js/bcb-quote-form.js` replaces the plugin's
-JS: conditional follow-up questions (same rules as the live form), required-field errors, and a POST to the
-form's `action`. **The `action` is empty until a real endpoint is chosen** (`src/content/pages/contact.md`).
-Until then, submitting shows "not connected yet" and sends nothing.
+JS: conditional follow-up questions (same rules as the live form), required-field errors, and the submit.
+
+Submissions go to **Gravity Forms form 1283** ("Bay Coast Bros Exterior Solutions - Free Quote Request") on
+onboarding.apexveterinarymarketing.com, which emails baycoastbros@gmail.com. The form's `action` in
+`src/content/pages/contact.md` is that form's public REST endpoint (`/wp-json/gf/v2/forms/1283/submissions`,
+CORS-enabled), so the page keeps the replica look instead of an iframe. `bcb-quote-form.js` maps each field
+name to its Gravity Forms field id (`GF_FIELDS`); field 13 records the page URL. **If you add, remove or
+reorder fields in Gravity Forms, update that map**, and keep the conditional logic in both places in step.
 
 ## Rules
 
