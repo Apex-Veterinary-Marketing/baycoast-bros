@@ -18,6 +18,7 @@ import "../styles/replica/kadence-header.css";
 import "../styles/replica/kadence-content.css";
 import "../styles/replica/kadence-footer.css";
 import "../styles/replica/footer-widget.css";
+import "../styles/replica/holiday-popup.css";
 import fluentFormsCss from "../styles/replica/fluent-forms.css?raw";
 import privacyCss from "../styles/replica/privacy-policy.css?raw";
 
@@ -125,5 +126,7 @@ const extra = extraCss === "fluent-forms" ? fluentFormsCss : extraCss === "priva
     <Fragment set:html={parts.drawer} />
     {scripts.map((name) => <script is:inline src={`/js/${name}.js`}></script>)}
     <Fragment set:html={parts.stickyBar} />
+    {parts.holidayPopup && <Fragment set:html={parts.holidayPopup} />}
+    {parts.holidayPopup && <script is:inline src="/js/bcb-holiday-popup.js"></script>}
   </body>
 </html>

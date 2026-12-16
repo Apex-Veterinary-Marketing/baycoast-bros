@@ -39,6 +39,7 @@ scripts:
       <article class="bcb-svc-card"><h3>Rust Stain Removal</h3><ul class="bcb-svc-notes"><li>Treat orange and rust discoloration</li><li>Recover a cleaner surface finish</li></ul><a class="bcb-svc-btn" href="/rust-stain-removal-in-land-o-lakes-fl/">Rust stain removal and iron treatment</a></article>
       <article class="bcb-svc-card"><h3>Oil Stain Removal</h3><ul class="bcb-svc-notes"><li>Target driveway and paver oil spots</li><li>Even out the look of the surface</li></ul><a class="bcb-svc-btn" href="/oil-stain-removal-in-land-o-lakes-fl/">Oil stain removal from concrete</a></article>
       <article class="bcb-svc-card"><h3>Lanai Cleaning</h3><ul class="bcb-svc-notes"><li>Refresh lanai flooring and surfaces</li><li>Help hold back mildew buildup</li></ul><a class="bcb-svc-btn" href="/lanai-cleaning-in-land-o-lakes-fl/">Lanai cleaning, ceiling to floor</a></article>
+      <article class="bcb-svc-card"><h3>Christmas Light Installation</h3><ul class="bcb-svc-notes"><li>Roofline, palm, and entryway lighting</li><li>Installed, maintained, and taken down by one local crew</li></ul><a class="bcb-svc-btn" href="/christmas-light-installation-in-land-o-lakes-fl/">Christmas light installation and takedown</a></article>
     </div>
   </section>
   <section class="bcb-section" aria-labelledby="bcb-svc-why-heading">
