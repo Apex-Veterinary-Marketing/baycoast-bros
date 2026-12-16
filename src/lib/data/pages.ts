@@ -32,5 +32,6 @@ export async function getBlogPosts() {
 const pageCss = import.meta.glob<string>("../../styles/replica/pages/*.css", { query: "?raw", import: "default", eager: true });
 
 export function getPageCss(id: string): string | undefined {
-  return pageCss[`../../styles/replica/pages/${id}.css`];
+  // The December 2026 posts (src/content/blog/blog/*.md, URLs /blog/<slug>/) share one stylesheet.
+  return pageCss[`../../styles/replica/pages/${id}.css`] ?? (id.startsWith("blog/") ? pageCss["../../styles/replica/pages/blog-post.css"] : undefined);
 }
