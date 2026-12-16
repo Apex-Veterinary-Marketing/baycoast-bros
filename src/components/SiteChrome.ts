@@ -6,6 +6,7 @@ import footerHtml from "./replica/footer.html?raw";
 import drawerHtml from "./replica/mobile-drawer.html?raw";
 import scrollUpHtml from "./replica/scroll-up.html?raw";
 import stickyBarHtml from "./replica/sticky-bar.html?raw";
+import holidayPopupHtml from "./replica/holiday-popup.html?raw";
 
 const norm = (p: string) => (p.replace(/\/+$/, "") || "/") + (p === "/" ? "" : "/");
 
@@ -27,4 +28,11 @@ export const chrome = (path: string) => ({
   footer: footerHtml,
   scrollUp: scrollUpHtml,
   stickyBar: stickyBarHtml,
+  // Christmas 2026 pop-up: dropped from builds made after its end date (the script also hides it then).
+  holidayPopup: holidayPopupEnded() ? "" : holidayPopupHtml,
 });
+
+function holidayPopupEnded() {
+  const end = holidayPopupHtml.match(/data-bcb-popup-end="([^"]+)"/)?.[1];
+  return !end || Date.now() >= Date.parse(end);
+}

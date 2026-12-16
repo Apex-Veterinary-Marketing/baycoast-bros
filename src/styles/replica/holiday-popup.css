@@ -1,0 +1,77 @@
+/* Christmas 2026 pop-up (new, not from the WordPress site). Kept next to the replica CSS because it uses
+   the site's own --bcb-* variables from child.css (tokens.css is not loaded on this replica). */
+.bcb-holiday-popup[hidden] { display: none !important; }
+.bcb-holiday-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000; /* above the mobile sticky call bar (999999) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.bcb-holiday-popup__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 41, 64, 0.55);
+}
+.bcb-holiday-popup__card {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 34px 28px 28px;
+  border-radius: 10px;
+  background: var(--bcb-white);
+  border-top: 5px solid var(--bcb-navy);
+  box-shadow: 0 22px 50px -18px rgba(15, 41, 64, 0.55);
+  text-align: center;
+  font-family: var(--bcb-font-sans);
+  animation: bcb-holiday-popup-in 320ms var(--bcb-ease) both;
+}
+.bcb-holiday-popup__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bcb-navy);
+}
+.bcb-holiday-popup__close:hover,
+.bcb-holiday-popup__close:focus-visible { background: var(--bcb-sky); border: 0; color: var(--bcb-navy); }
+.bcb-holiday-popup__icon { display: block; margin: 0 auto 10px; color: var(--bcb-navy); }
+.bcb-holiday-popup__title {
+  margin: 0 0 20px;
+  font-family: "Oswald", "Arial Narrow", Helvetica, Arial, sans-serif;
+  font-size: clamp(28px, 7vw, 36px);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--bcb-navy);
+}
+.bcb-holiday-popup__btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--bcb-navy);
+  color: var(--bcb-white) !important;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none !important;
+  transition: background-color 160ms var(--bcb-ease);
+}
+.bcb-holiday-popup__btn:hover,
+.bcb-holiday-popup__btn:focus-visible { background: var(--bcb-blue); }
+html.bcb-holiday-popup-open { overflow: hidden; }
+@keyframes bcb-holiday-popup-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 480px) {
+  .bcb-holiday-popup__card { padding: 30px 18px 22px; }
+  .bcb-holiday-popup__btn { display: block; }
+}

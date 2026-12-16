@@ -147,6 +147,7 @@ scripts:
           <li><a href="/dryer-vent-cleaning-in-land-o-lakes-fl/">Dryer Vent Cleaning</a></li>
           <li><a href="/awning-cleaning-in-land-o-lakes-fl/">Awning Cleaning</a></li>
           <li><a href="/sign-cleaning-in-land-o-lakes-fl/">Sign Cleaning</a></li>
+          <li><a href="/christmas-light-installation-in-land-o-lakes-fl/">Christmas Light Installation</a></li>
         </ul>
       </article>
     </div>
@@ -956,6 +957,14 @@ scripts:
           "name": "Sign Cleaning",
           "serviceType": "Sign Cleaning",
           "url": "https://baycoastbros.com/sign-cleaning-in-land-o-lakes-fl/",
+          "provider": { "@id": "https://baycoastbros.com/#business" },
+          "areaServed": { "@type": "City", "name": "Land O' Lakes, FL" }
+        },
+        {
+          "@type": "Service",
+          "name": "Christmas Light Installation",
+          "serviceType": "Christmas Light Installation",
+          "url": "https://baycoastbros.com/christmas-light-installation-in-land-o-lakes-fl/",
           "provider": { "@id": "https://baycoastbros.com/#business" },
           "areaServed": { "@type": "City", "name": "Land O' Lakes, FL" }
         }
