@@ -1,0 +1,94 @@
+/* How'd We Do? reputation page (new, 2026-12-16; not from the WordPress site). Same variables and hero look as /testimonials/. */
+#bcb-rep-page {
+  --bcb-navy: #0f2940;
+  --bcb-blue: #1e5b86;
+  --bcb-sky: #eef6fd;
+  --bcb-sky-line: #d7e6f4;
+  --bcb-ink: #1d2730;
+  --bcb-muted: #5a6773;
+  --bcb-white: #ffffff;
+  --bcb-border: #e3ecf4;
+  --bcb-radius: 16px;
+  --bcb-radius-sm: 10px;
+  --bcb-shadow: 0 1px 2px rgba(15,41,64,0.05), 0 12px 28px -16px rgba(15,41,64,0.22);
+  --bcb-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  color: var(--bcb-ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  max-width: min(1120px, 100vw);
+  margin: 0 auto;
+  padding: 0 16px 56px;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+#bcb-rep-page *, #bcb-rep-page *::before, #bcb-rep-page *::after { box-sizing: border-box; }
+#bcb-rep-page h1, #bcb-rep-page h2 { line-height: 1.22; margin: 0 0 12px; letter-spacing: -0.01em; }
+#bcb-rep-page p { margin: 0 0 14px; max-width: 62ch; }
+
+#bcb-rep-page .bcb-hero {
+  margin-top: 24px;
+  padding: 44px 40px;
+  border-radius: var(--bcb-radius);
+  background: linear-gradient(135deg, var(--bcb-blue) 0%, var(--bcb-navy) 100%);
+  color: var(--bcb-white);
+  text-align: center;
+}
+#bcb-rep-page .bcb-hero h1 { color: var(--bcb-white); font-size: clamp(30px, 4.4vw, 44px); }
+#bcb-rep-page .bcb-hero p { color: #d5e4f1; margin: 0 auto; font-size: 17.5px; }
+
+#bcb-rep-page .bcb-rep-card {
+  max-width: 640px;
+  margin: -28px auto 0;
+  position: relative;
+  padding: 34px 28px 30px;
+  background: var(--bcb-white);
+  border: 1px solid var(--bcb-border);
+  border-radius: var(--bcb-radius);
+  box-shadow: var(--bcb-shadow);
+  text-align: center;
+}
+#bcb-rep-page .bcb-rep-stage[hidden] { display: none; }
+#bcb-rep-page .bcb-rep-stage h2 { color: var(--bcb-navy); font-size: clamp(22px, 3vw, 28px); }
+#bcb-rep-page .bcb-rep-stage p { color: var(--bcb-muted); margin-left: auto; margin-right: auto; }
+
+#bcb-rep-page .bcb-rep-choices { display: flex; justify-content: center; gap: 22px; margin-top: 18px; flex-wrap: wrap; }
+#bcb-rep-page .bcb-rep-choice {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  width: 150px; padding: 20px 12px 16px;
+  background: var(--bcb-sky); border: 1px solid var(--bcb-sky-line); border-radius: var(--bcb-radius-sm);
+  color: var(--bcb-navy); font: inherit; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px;
+  cursor: pointer; transition: transform 180ms var(--bcb-ease), background-color 180ms var(--bcb-ease), border-color 180ms var(--bcb-ease);
+}
+#bcb-rep-page .bcb-rep-choice:hover, #bcb-rep-page .bcb-rep-choice:focus-visible { transform: translateY(-2px); background: var(--bcb-white); border-color: var(--bcb-blue); color: var(--bcb-navy); }
+#bcb-rep-page .bcb-rep-choice svg { width: 56px; height: 56px; }
+#bcb-rep-page .bcb-rep-choice--up svg { color: #2f8f55; }
+#bcb-rep-page .bcb-rep-choice--down svg { color: #c4473a; }
+
+#bcb-rep-page .bcb-rep-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+#bcb-rep-page a.bcb-rep-link {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 22px; border-radius: 999px;
+  background: var(--bcb-navy); color: var(--bcb-white); font-weight: 700; text-decoration: none;
+  transition: background-color 180ms var(--bcb-ease);
+}
+#bcb-rep-page a.bcb-rep-link:hover, #bcb-rep-page a.bcb-rep-link:focus-visible { background: var(--bcb-blue); color: var(--bcb-white); text-decoration: none; }
+#bcb-rep-page a.bcb-rep-link svg { width: 20px; height: 20px; }
+
+#bcb-rep-page .bcb-rep-form {
+  margin-top: 18px; padding: 8px; text-align: left;
+  background: var(--bcb-white); border: 1px solid var(--bcb-border); border-radius: var(--bcb-radius-sm);
+}
+#bcb-rep-page .bcb-rep-form iframe { display: block; width: 100%; min-height: 640px; border: 0; }
+#bcb-rep-page .bcb-rep-back {
+  margin-top: 16px; padding: 6px 10px; background: none; border: 0; color: var(--bcb-blue);
+  font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer;
+}
+#bcb-rep-page .bcb-rep-back:hover, #bcb-rep-page .bcb-rep-back:focus-visible { background: none; border: 0; color: var(--bcb-navy); }
+
+@media (max-width: 767px) {
+  #bcb-rep-page .bcb-hero { padding: 30px 20px 48px; }
+  #bcb-rep-page .bcb-rep-card { padding: 26px 16px 22px; margin-top: -24px; }
+  #bcb-rep-page .bcb-rep-choice { width: 128px; }
+  #bcb-rep-page .bcb-rep-form iframe { min-height: 760px; }
+}
