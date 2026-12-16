@@ -72,6 +72,9 @@ CORS-enabled), so the page keeps the replica look instead of an iframe. `bcb-quo
 name to its Gravity Forms field id (`GF_FIELDS`); field 13 records the page URL. **If you add, remove or
 reorder fields in Gravity Forms, update that map**, and keep the conditional logic in both places in step.
 
+`/how-did-we-do/` (reputation page, footer link "How'd We Do?") embeds **Gravity Forms form 1420** ("Bay Coast Bros
+Exterior Solutions - How'd We Do?", from template 803, emails baycoastbros@gmail.com) in its thumbs-down stage.
+
 ## Rules
 
 1. **Exact replica first.** Don't restyle, re-space or "improve" a page unless asked. Compare against the
