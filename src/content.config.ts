@@ -19,7 +19,7 @@ const page = z.object({
   metaDescription: z.string(),
   ogImage: z.string().optional(),
   showTitle: z.boolean().default(false),
-  scripts: z.array(z.enum(["bcb-reviews", "bcb-gallery-carousel", "bcb-gallery-defer", "bcb-service-finder", "bcb-quote-form"])).default([]),
+  scripts: z.array(z.enum(["bcb-reviews", "bcb-gallery-carousel", "bcb-gallery-defer", "bcb-service-finder", "bcb-quote-form", "bcb-reputation"])).default([]),
 });
 
 const entries = (dir: string) => glob({ pattern: "**/*.md", base: `./src/content/${dir}` });
