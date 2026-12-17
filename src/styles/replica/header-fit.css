@@ -8,9 +8,10 @@
   #primary-menu { flex-wrap: nowrap; }
   #primary-menu > li > a { white-space: nowrap; }
   html body .bcb-header-tagline { white-space: normal; line-height: 1.15; }
+  #main-header .site-branding { padding: 10px 0; } /* white space above/below the logo */
 }
 @media (min-width: 1280px) {
-  html body .bcb-header-tagline { font-size: 25px; max-width: 300px; margin-left: 20px; }
+  html body .bcb-header-tagline { font-size: 28px; max-width: 335px; margin-left: 20px; }
 }
 @media (min-width: 1200px) and (max-width: 1279px) {
   html body .bcb-header-tagline { font-size: 20px; max-width: 240px; margin-left: 14px; }
