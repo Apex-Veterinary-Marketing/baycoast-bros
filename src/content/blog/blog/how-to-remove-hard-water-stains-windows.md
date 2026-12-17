@@ -27,7 +27,7 @@ publishedDate: "2026-12-16"
       </div>
     </div>
     <figure class="bcb-photo">
-      <img src="/images/uploads/2026/12/hard-water-stain-window-cleaning-lutz-fl.jpg" width="1344" height="768" alt="Squeegee clearing water spots from an exterior window in Lutz, FL" title="Squeegee clearing water spots from an exterior window in Lutz, FL" loading="eager" decoding="async" fetchpriority="high">
+      <img src="/images/uploads/2026/12/hard-water-stain-window-cleaning-lutz-fl.jpg" width="1344" height="768" alt="Professional window cleaner removing hard water mineral spots from exterior home window in Lutz, FL." title="Professional window cleaner removing hard water mineral spots from exterior home window in Lutz, FL." loading="eager" decoding="async" fetchpriority="high">
     </figure>
   </header>
   <!-- INTRO -->
