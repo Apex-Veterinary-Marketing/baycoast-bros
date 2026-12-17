@@ -1,16 +1,27 @@
 /* Header fit after the Resources menu item was added (December 2026). The header container is capped
-   at 1250px, so on every desktop width the menu + Call Us no longer fit beside the one-line script
-   tagline. The menu column now takes the width it needs and never wraps; the tagline column gets the
-   rest, the tagline wraps to two lines, and it hides on small desktops where even that doesn't fit. */
+   at 1250px, so the menu + Call Us no longer fit beside the one-line script tagline. The menu column now
+   takes the width it needs and never wraps; the tagline sits on two lines (bigger than before from
+   1280px) and stays visible at every desktop width, scaling down with the logo on small laptops. */
 @media (min-width: 1025px) {
   #main-header .site-main-header-inner-wrap { grid-template-columns: minmax(0, 1fr) auto; }
   #main-header .site-header-main-section-left { min-width: 0; }
   #primary-menu { flex-wrap: nowrap; }
   #primary-menu > li > a { white-space: nowrap; }
-  .bcb-header-tagline { white-space: normal; max-width: 230px; font-size: 19px; }
+  html body .bcb-header-tagline { white-space: normal; line-height: 1.15; }
+  #main-header .site-branding { padding: 10px 0; } /* white space above/below the logo */
+}
+@media (min-width: 1280px) {
+  html body .bcb-header-tagline { font-size: 28px; max-width: 335px; margin-left: 20px; }
+}
+@media (min-width: 1200px) and (max-width: 1279px) {
+  html body .bcb-header-tagline { font-size: 20px; max-width: 240px; margin-left: 14px; }
+  #main-header .custom-logo { max-width: 105px !important; }
+  #primary-menu > li > a { padding-left: 7px !important; padding-right: 7px !important; }
 }
 @media (min-width: 1025px) and (max-width: 1199px) {
-  .bcb-header-tagline { display: none; }
+  html body .bcb-header-tagline { font-size: 16px; max-width: 185px; margin-left: 12px; }
+  #main-header .custom-logo { max-width: 92px !important; }
+  #primary-menu > li > a { padding-left: 7px !important; padding-right: 7px !important; }
 }
 
 /* Dropdowns (Services, Resources): the current page was marked with the same 3px underline bar as the
