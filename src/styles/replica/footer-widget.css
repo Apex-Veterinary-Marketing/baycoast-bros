@@ -41,7 +41,8 @@
     #bcb-footer .bcb-ft-credit a:hover, #bcb-footer .bcb-ft-credit a:focus-visible { color: var(--bcb-blue);
       border-bottom-color: rgba(30, 91, 134, 0.4); text-decoration: none; }
     @media (max-width: 860px) { #bcb-footer .bcb-ft-inner { grid-template-columns: 1fr 1fr; gap: 32px 40px; }
-      #bcb-footer .bcb-ft-brand { grid-column: 1 / -1; } }
+      #bcb-footer .bcb-ft-brand { grid-column: 1 / -1; }
+      #bcb-footer .bcb-ft-brand .bcb-ft-social { justify-content: center; } }
     @media (max-width: 600px) { #bcb-footer .bcb-ft-inner { grid-template-columns: 1fr; padding: 40px 18px 24px; gap: 30px; }
       #bcb-footer .bcb-ft-bottom { padding: 16px 18px 26px; justify-content: flex-start; }
       #bcb-footer .bcb-ft-credit { padding: 0 18px 24px; } }

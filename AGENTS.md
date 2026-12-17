@@ -35,7 +35,7 @@ Every page keeps its original WordPress URL (`/<slug>/`), so one route serves th
 |---|---|---|
 | `services` | 32 | One page per service: 23 exterior (`*-in-land-o-lakes-fl`) + 9 window specialties. `category: exterior \| window` |
 | `locations` | 5 | City hubs (Land O' Lakes, Lutz, Tampa, Carrollwood, Wesley Chapel) |
-| `blog` | 6 | Guides and pricing articles, `publishedDate`; root URLs kept (no `/blog/` prefix) |
+| `blog` | 10 | Guides and pricing articles, `publishedDate`. The 6 WordPress posts keep root URLs; the 4 December 2026 posts (`blog/blog/*.md`) live at `/blog/<slug>/`. `/blog/` lists them all (`src/pages/blog/index.astro`), linked from the Resources menu |
 | `pages` | 8 | home, services hub (`exterior-service-in-land-o-lakes-fl`), areas-we-service, gallery, testimonials, contact, privacy-policy, sms-terms |
 | `socialLinks` | 4 | Facebook, Instagram, TikTok, Google profile (schema `sameAs`) |
 

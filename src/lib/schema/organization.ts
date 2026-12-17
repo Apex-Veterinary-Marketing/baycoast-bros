@@ -67,8 +67,7 @@ export async function getSiteSchemaNodes(origin: URL): Promise<Record<string, an
 /** Breadcrumb names (and targets, for segments with no page of their own) per URL segment. */
 const SEGMENTS: Record<string, { name: string; href?: string; skip?: boolean }> = {
   about: { name: "About" },
-  // /blog/<slug>/ posts (December 2026) have no /blog/ index page, so that crumb is left out.
-  blog: { name: "Blog", skip: true },
+  blog: { name: "Blog" },
 };
 
 export function buildBreadcrumb(pathname: string, pageName: string, origin: URL) {

@@ -1,5 +1,6 @@
 /* Christmas 2026 pop-up (new, not from the WordPress site).
-   Shows once per browser session on every page except the Christmas Lights page itself,
+   Shows on every visit to the homepage, and once per browser session on the other pages
+   (never on the Christmas Lights page itself),
    and never after the end date in data-bcb-popup-end. Everything lives inside this IIFE,
    so its names can't collide with other inline scripts (the duplicate `const now` bug). */
 (function () {
@@ -9,6 +10,7 @@
   var endAt = Date.parse(popup.getAttribute("data-bcb-popup-end") || "");
   var storageKey = "bcbHolidayPopup2026Dismissed";
   var onTargetPage = /\/christmas-light-installation-in-land-o-lakes-fl\/?$/.test(location.pathname);
+  var onHome = /^\/(baycoast-bros\/?)?$/.test(location.pathname); // "/" (or the GitHub Pages base path)
 
   function seen() {
     try { return sessionStorage.getItem(storageKey) === "1"; } catch (e) { return false; }
@@ -18,7 +20,7 @@
   }
 
   if (!isFinite(endAt) || Date.now() >= endAt) { popup.remove(); return; }
-  if (onTargetPage || seen()) return;
+  if (onTargetPage || (seen() && !onHome)) return;
 
   var lastFocus = null;
   function close() {

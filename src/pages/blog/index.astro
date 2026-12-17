@@ -1,0 +1,63 @@
+---
+// /blog/ — lists every post in the blog collection (root-URL posts and the /blog/<slug>/ posts), newest first.
+// New page (not on the WordPress site); linked from the Resources menu.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getBlogPosts } from "../../lib/data/pages";
+import pageCss from "../../styles/replica/pages/blog.css?raw";
+
+const posts = await getBlogPosts();
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const title = "Exterior Cleaning Tips & Guides | Bay Coast Bros Blog";
+const description =
+  "Pressure washing, soft washing, window cleaning, paver sealing and palm care guides for Lutz, Land O' Lakes and the Tampa Bay area from Bay Coast Bros Exterior Solutions.";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumb="Blog"
+  webPage={{ "@type": ["WebPage", "CollectionPage"] }}
+  pageCss={pageCss}
+>
+  <div id="primary" class="content-area">
+    <div class="content-container site-container">
+      <div id="main" class="site-main">
+        <div class="content-wrap">
+          <article class="entry content-bg single-entry page type-page status-publish hentry">
+            <div class="entry-content-wrap">
+              <div class="entry-content single-content">
+                <section id="bcb-blog-index" aria-labelledby="bcb-blog-title">
+                  <header class="bcb-blog-hero">
+                    <span class="bcb-blog-kicker">Bay Coast Bros Blog</span>
+                    <h1 id="bcb-blog-title">Exterior Cleaning Tips &amp; Guides</h1>
+                    <p>Straight answers on pressure washing, soft washing, windows, pavers and palm care for Lutz, Land O' Lakes and the Tampa Bay area.</p>
+                  </header>
+                  <ul class="bcb-blog-grid">
+                    {posts.map((p) => (
+                      <li class="bcb-blog-card">
+                        <a href={`/${p.id}/`} class="bcb-blog-card__link">
+                          {p.data.ogImage && (
+                            <span class="bcb-blog-card__media">
+                              <img src={p.data.ogImage} alt="" width="640" height="400" loading="lazy" decoding="async" />
+                            </span>
+                          )}
+                          <span class="bcb-blog-card__body">
+                            <time datetime={iso(p.data.publishedDate)}>{fmt(p.data.publishedDate)}</time>
+                            <span class="bcb-blog-card__title">{p.data.name}</span>
+                            {p.data.metaDescription && <span class="bcb-blog-card__text">{p.data.metaDescription}</span>}
+                            <span class="bcb-blog-card__more">Read the guide</span>
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
