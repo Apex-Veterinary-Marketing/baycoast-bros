@@ -30,7 +30,7 @@ scripts:
       </div>
     </article>
     <article class="bcb-card bcb-image-card">
-      <img src="/images/uploads/2026/11/ea96f2_25af1c5361e647b79d71ef0d9757d5c4mv2.jpg" alt="Bay Coast Bros Exterior Solutions illustrated badge showing one crew member surface-cleaning a driveway and another cleaning a window" title="Bay Coast Bros Exterior Solutions" loading="lazy" decoding="async">
+      <img src="/images/uploads/2026/06/ea96f2_12d94774e12f493d9b0b7662a13bcd17mv2.jpg" alt="Clean paver walkway leading to a Land O' Lakes, FL home" title="Clean paver walkway leading to a Land O' Lakes, FL home" loading="lazy" decoding="async">
       <div class="bcb-body">
         <h3>Square Footage Is The Starting Point</h3>
         <p>Drives, walkways, pool decks and patios are measured separately because each carries different prep.</p>

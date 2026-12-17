@@ -30,7 +30,7 @@ scripts:
       </div>
     </article>
     <article class="bcb-card bcb-image-card">
-      <img src="/images/uploads/2026/06/ea96f2_fa5ed8ea99f94c50b092114c75e3ed7bmv2.webp" alt="Residential window washing in progress at a Land O' Lakes home" title="Interior and exterior window washing in one home visit" loading="lazy" decoding="async">
+      <img src="/images/uploads/2026/11/post-ai-image-1869.jpg" alt="Squeegee clearing water from a residential window" title="Squeegee clearing water from a residential window" loading="lazy" decoding="async">
       <div class="bcb-body">
         <h3>Inside And Out, In One Visit</h3>
         <p>Both sides of the glass cleaned in the same residential window cleaning visit, so the result looks finished, not half-done. If you are weighing this against a wash-down of the whole house, <a href="/window-cleaning-vs-pressure-washing/">the two services are compared here</a>.</p>
@@ -549,8 +549,8 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/residential-window-cleaning/#image3",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_fa5ed8ea99f94c50b092114c75e3ed7bmv2.webp",
-      "url": "/images/uploads/2026/06/ea96f2_fa5ed8ea99f94c50b092114c75e3ed7bmv2.webp",
+      "contentUrl": "/images/uploads/2026/11/post-ai-image-1869.jpg",
+      "url": "/images/uploads/2026/11/post-ai-image-1869.jpg",
       "name": "Residential window washing in progress at a Land O' Lakes home",
       "caption": "Interior and exterior window washing in one home visit",
       "description": "Bay Coast Bros washing interior and exterior home glass during a single residential window cleaning visit in Land O' Lakes, FL."

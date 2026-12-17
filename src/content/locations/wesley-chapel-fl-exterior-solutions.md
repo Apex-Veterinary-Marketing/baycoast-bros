@@ -99,7 +99,7 @@ ogImage: "/images/uploads/2026/11/ea96f2_12082bedc09c4ad090b7a58870791a8amv2.jpg
         </div>
       </article>
       <article class="bcb-feature-card">
-        <div class="bcb-media"><img src="/images/uploads/2026/06/ea96f2_06be708997ea4934aaa38baa76f2e6e3mv2.png" alt="Newly sealed paver driveway at a Meadow Pointe home in Wesley Chapel" title="Paver cleaning and sealing for Wesley Chapel, FL driveways by Bay Coast Bros" loading="lazy" decoding="async"></div>
+        <div class="bcb-media"><img src="/images/uploads/2026/06/0.jpg" alt="Paver walkway restored and protected at a Wesley Chapel, FL area home" title="Paver walkway restored and protected at a Wesley Chapel, FL area home" loading="lazy" decoding="async"></div>
         <div class="bcb-body">
           <h3>New Pavers Lose Their Joints</h3>
           <p>Production builders rarely seal the pavers, so joint sand washes out and weeds move in within a year. Cleaning, re-sanding, then sealing locks the color and keeps the drive looking new far longer.</p>
@@ -632,8 +632,8 @@ ogImage: "/images/uploads/2026/11/ea96f2_12082bedc09c4ad090b7a58870791a8amv2.jpg
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/wesley-chapel-fl-exterior-solutions/#image3",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_06be708997ea4934aaa38baa76f2e6e3mv2.png",
-      "url": "/images/uploads/2026/06/ea96f2_06be708997ea4934aaa38baa76f2e6e3mv2.png",
+      "contentUrl": "/images/uploads/2026/06/0.jpg",
+      "url": "/images/uploads/2026/06/0.jpg",
       "name": "Newly sealed paver driveway at a Meadow Pointe home in Wesley Chapel",
       "caption": "Paver cleaning and sealing for Wesley Chapel, FL driveways by Bay Coast Bros",
       "description": "Newly sealed paver driveway at a Meadow Pointe home in Wesley Chapel. Exterior cleaning project by Bay Coast Bros Exterior Solutions in Wesley Chapel, FL.",

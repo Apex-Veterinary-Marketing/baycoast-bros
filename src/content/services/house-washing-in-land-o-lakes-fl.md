@@ -23,7 +23,7 @@ scripts:
   <h2 class="screen-reader-text" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">House washing highlights</h2>
     <div class="bcb-grid" aria-label="House washing highlights">
     <article class="bcb-card bcb-image-card">
-      <img src="/images/uploads/2026/06/ea96f2_fa5ed8ea99f94c50b092114c75e3ed7bmv2.webp" alt="Home siding cleaned of algae and weather staining in Land O' Lakes, FL" title="Siding cleared of grime bands and algae in Land O' Lakes, FL" loading="lazy" decoding="async">
+      <img src="/images/uploads/2026/09/palm-tree-trimming-front-entry-after-3-land-o-lakes-fl.jpg" alt="Clean house exterior and front entry at a Land O' Lakes, FL home" title="Clean house exterior and front entry at a Land O' Lakes, FL home" loading="lazy" decoding="async">
       <div class="bcb-body">
         <h3>Cuts Through Weather-Set Residue</h3>
         <p>We target grime bands, algae marks, and general oxidation haze so exterior panels look cleaner from curb to roofline.</p>
@@ -549,8 +549,8 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/house-washing-in-land-o-lakes-fl/#image2",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_fa5ed8ea99f94c50b092114c75e3ed7bmv2.webp",
-      "url": "/images/uploads/2026/06/ea96f2_fa5ed8ea99f94c50b092114c75e3ed7bmv2.webp",
+      "contentUrl": "/images/uploads/2026/09/palm-tree-trimming-front-entry-after-3-land-o-lakes-fl.jpg",
+      "url": "/images/uploads/2026/09/palm-tree-trimming-front-entry-after-3-land-o-lakes-fl.jpg",
       "name": "Home siding cleaned of algae and weather staining in Land O' Lakes, FL",
       "caption": "Siding cleared of grime bands and algae in Land O' Lakes, FL",
       "description": "Home siding cleared of grime bands, algae, and weather staining from curb to roofline by Bay Coast Bros in the Land O' Lakes, FL area."

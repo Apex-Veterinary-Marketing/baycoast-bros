@@ -23,14 +23,14 @@ scripts:
   <h2 class="screen-reader-text" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Paver sealing highlights</h2>
     <div class="bcb-grid" aria-label="Paver sealing highlights">
     <article class="bcb-card bcb-media-card">
-      <img src="/images/uploads/2026/06/ea96f2_06be708997ea4934aaa38baa76f2e6e3mv2.png" alt="Paver walkway color restored after sealing in Land O' Lakes, FL" title="Paver walkway color brought back after sealing in Land O' Lakes, FL" loading="lazy" decoding="async">
+      <img src="/images/uploads/2026/06/IMG_2276.jpg" alt="Paver walkway color restored after cleaning and sealing in Land O' Lakes, FL" title="Paver walkway color restored after cleaning and sealing in Land O' Lakes, FL" loading="lazy" decoding="async">
       <div class="bcb-body">
         <h3>Color Pulled Back to the Surface</h3>
         <p>A fresh seal draws the original tone back out, so faded pavers read deeper, cleaner, and more finished.</p>
       </div>
     </article>
     <article class="bcb-card bcb-media-card">
-      <img src="/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg" alt="Cleaned and sealed paver driveway protected from stains and weeds, Land O' Lakes FL" title="Sealed paver driveway shielded from stains and weeds in Land O' Lakes, FL" loading="lazy" decoding="async">
+      <img src="/images/uploads/2026/06/0.jpg" alt="Sealed paver walkway with tight joints in Land O' Lakes, FL" title="Sealed paver walkway with tight joints in Land O' Lakes, FL" loading="lazy" decoding="async">
       <div class="bcb-body">
         <h3>A Barrier Against Stain and Weed</h3>
         <p>The sealed surface and tightened joints leave far less room for staining, weed roots, algae, and mildew to take hold. Any existing oil spotting has to be <a href="/oil-stain-removal-in-land-o-lakes-fl/">pulled out of the pavers first</a>, before a sealer goes down over it.</p>
@@ -565,8 +565,8 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/paver-sealing-in-land-o-lakes-fl/#image2",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_06be708997ea4934aaa38baa76f2e6e3mv2.png",
-      "url": "/images/uploads/2026/06/ea96f2_06be708997ea4934aaa38baa76f2e6e3mv2.png",
+      "contentUrl": "/images/uploads/2026/06/IMG_2276.jpg",
+      "url": "/images/uploads/2026/06/IMG_2276.jpg",
       "name": "Paver walkway color restored after sealing in Land O' Lakes, FL",
       "caption": "Paver walkway color restored after sealing in Land O' Lakes, FL",
       "description": "A paver walkway with its color brought back after paver sealing by Bay Coast Bros in Land O' Lakes, FL."
@@ -574,8 +574,8 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/paver-sealing-in-land-o-lakes-fl/#image3",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg",
-      "url": "/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg",
+      "contentUrl": "/images/uploads/2026/06/0.jpg",
+      "url": "/images/uploads/2026/06/0.jpg",
       "name": "Cleaned and sealed paver driveway protected from stains and weeds, Land O' Lakes FL",
       "caption": "Cleaned and sealed paver driveway protected from stains and weeds, Land O' Lakes FL",
       "description": "A cleaned and sealed paver driveway shielded from stains and weeds after paver sealing in Land O' Lakes, FL."

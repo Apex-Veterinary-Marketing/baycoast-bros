@@ -99,7 +99,7 @@ ogImage: "/images/uploads/2026/06/ea96f2_b13101140a7f46c594e4fcc9203d238fmv2.jpg
         </div>
       </article>
       <article class="bcb-feature-card">
-        <div class="bcb-media"><img src="/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg" alt="Paver driveway being sealed at a Del Webb Bexley home near Land O' Lakes" title="Paver cleaning and sealing for Land O' Lakes, FL driveways by Bay Coast Bros" loading="lazy" decoding="async"></div>
+        <div class="bcb-media"><img src="/images/uploads/2026/06/IMG_2276.jpg" alt="Clean paver walkway at a Land O' Lakes, FL home" title="Clean paver walkway at a Land O' Lakes, FL home" loading="lazy" decoding="async"></div>
         <div class="bcb-body">
           <h3>Builder Pavers Skip The Seal</h3>
           <p>Most production homes are handed over with unsealed pavers, so weeds and sand wash out of the joints within a year. Pressure washing then sealing locks the color and slows the regrowth.</p>
@@ -606,8 +606,8 @@ ogImage: "/images/uploads/2026/06/ea96f2_b13101140a7f46c594e4fcc9203d238fmv2.jpg
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/land-o-lakes-fl-exterior-solutions/#image3",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg",
-      "url": "/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg",
+      "contentUrl": "/images/uploads/2026/06/IMG_2276.jpg",
+      "url": "/images/uploads/2026/06/IMG_2276.jpg",
       "name": "Paver driveway being sealed at a Del Webb Bexley home near Land O' Lakes",
       "caption": "Paver cleaning and sealing for Land O' Lakes, FL driveways by Bay Coast Bros",
       "description": "Paver driveway being sealed at a Del Webb Bexley home near Land O' Lakes. Exterior cleaning project by Bay Coast Bros Exterior Solutions in Land O' Lakes, FL.",

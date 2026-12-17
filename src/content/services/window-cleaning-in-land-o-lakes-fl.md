@@ -33,7 +33,7 @@ scripts:
   <section class="bcb-section" aria-labelledby="bcb-window-included-heading">
     <div class="bcb-split">
       <div class="bcb-photo">
-        <img src="/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg" alt="Window cleaning in progress on a Land O' Lakes, FL home" title="Window washing in progress on a Land O' Lakes, FL home" loading="lazy" decoding="async">
+        <img src="/images/uploads/2026/11/post-ai-image-1869.jpg" alt="Squeegee clearing water from a window pane" title="Squeegee clearing water from a window pane" loading="lazy" decoding="async">
       </div>
       <div>
         <span class="bcb-kicker">What a visit covers</span>
@@ -619,8 +619,8 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/window-cleaning-in-land-o-lakes-fl/#image2",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg",
-      "url": "/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg",
+      "contentUrl": "/images/uploads/2026/11/post-ai-image-1869.jpg",
+      "url": "/images/uploads/2026/11/post-ai-image-1869.jpg",
       "name": "Window cleaning in progress on a Land O' Lakes, FL home",
       "caption": "Window washing in progress on a Land O' Lakes, FL home"
     },

@@ -30,7 +30,7 @@ scripts:
       </div>
     </article>
     <article class="bcb-card bcb-image-card">
-      <img src="/images/uploads/2026/06/ea96f2_fa5ed8ea99f94c50b092114c75e3ed7bmv2.webp" alt="Downspout flushing to restore proper drainage at a Land O' Lakes, FL home" title="Downspouts checked and flushed for drainage near Land O' Lakes, FL" loading="lazy" decoding="async">
+      <img src="/images/uploads/2026/11/roofline-gutter-cleaning-aerial-view-tampa-fl.jpg" alt="Roofline and gutter run on a Tampa-area home" title="Roofline and gutter run on a Tampa-area home" loading="lazy" decoding="async">
       <div class="bcb-body">
         <h3>Downspouts Checked And Flushed</h3>
         <p>We verify each downspout is draining so water exits away from the roof edge instead of backing up at corners and seams.</p>
@@ -500,8 +500,8 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/gutter-cleaning-in-land-o-lakes-fl/#image3",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_fa5ed8ea99f94c50b092114c75e3ed7bmv2.webp",
-      "url": "/images/uploads/2026/06/ea96f2_fa5ed8ea99f94c50b092114c75e3ed7bmv2.webp",
+      "contentUrl": "/images/uploads/2026/11/roofline-gutter-cleaning-aerial-view-tampa-fl.jpg",
+      "url": "/images/uploads/2026/11/roofline-gutter-cleaning-aerial-view-tampa-fl.jpg",
       "name": "Downspout flushing to restore proper drainage at a Land O' Lakes, FL home",
       "caption": "Downspouts checked and flushed for drainage near Land O' Lakes, FL",
       "description": "Downspout flushing to restore proper drainage at a Land O' Lakes, FL home, handled by the Bay Coast Bros crew serving Pasco County and Tampa."

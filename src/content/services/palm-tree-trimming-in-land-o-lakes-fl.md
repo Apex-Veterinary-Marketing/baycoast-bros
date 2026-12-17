@@ -37,7 +37,7 @@ scripts:
       </div>
     </article>
     <article class="bcb-card bcb-image-card">
-      <img src="/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg" alt="Palm tree trimming crew working in a Land O' Lakes, FL neighborhood" title="Trimming visit in progress in Land O' Lakes, FL" loading="lazy" decoding="async">
+      <img src="/images/uploads/2026/09/palm-tree-trimming-front-entry-after-2-land-o-lakes-fl.jpg" alt="Neatly trimmed palms at a Land O' Lakes, FL front entry" title="Neatly trimmed palms at a Land O' Lakes, FL front entry" loading="lazy" decoding="async">
       <div class="bcb-body">
         <h3>Steady, Tidy Trimming Visits</h3>
         <p>Our trimming visits move at a deliberate pace with a clean finish, and the work area is cleared before we leave so your Land O&#8217; Lakes property is left usable.</p>
@@ -568,8 +568,8 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/palm-tree-trimming-in-land-o-lakes-fl/#image4",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg",
-      "url": "/images/uploads/2026/06/ea96f2_cd902f0a4ed344749cad00e98a76a423mv2.jpg",
+      "contentUrl": "/images/uploads/2026/09/palm-tree-trimming-front-entry-after-2-land-o-lakes-fl.jpg",
+      "url": "/images/uploads/2026/09/palm-tree-trimming-front-entry-after-2-land-o-lakes-fl.jpg",
       "name": "Palm tree trimming crew working in a Land O' Lakes, FL neighborhood",
       "caption": "Trimming visit in progress in Land O' Lakes, FL",
       "description": "Palm tree trimming crew working in a Land O' Lakes, FL neighborhood, clearing fronds and shaping palms for Bay Coast Bros Exterior Solutions."
