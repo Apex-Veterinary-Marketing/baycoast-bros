@@ -10,3 +10,10 @@
 @media (min-width: 1025px) {
   #primary-menu { flex-wrap: nowrap; }
 }
+
+/* Dropdowns (Services, Resources): the current page was marked with the same 3px underline bar as the
+   top-level items, which looked broken inside the dropdown card. Sub-items now get a soft highlight instead. */
+html body #primary-menu .sub-menu a::after { display: none !important; }
+html body #primary-menu .sub-menu .current-menu-item > a { color: #1e5b86 !important; background: #eef6fd; }
+html body #primary-menu .sub-menu a:hover,
+html body #primary-menu .sub-menu a:focus-visible { background: #eef6fd; }
