@@ -27,7 +27,7 @@ publishedDate: "2026-12-16"
       </div>
     </div>
     <figure class="bcb-photo">
-      <img src="/images/uploads/2026/12/palm-tree-trimming-service-lutz-land-o-lakes.jpg" width="920" height="690" alt="Neatly trimmed palm trees beside a home in Lutz and Land O&#x27; Lakes, FL" title="Neatly trimmed palm trees beside a home in Lutz and Land O&#x27; Lakes, FL" loading="eager" decoding="async" fetchpriority="high">
+      <img src="/images/uploads/2026/12/palm-tree-trimming-service-lutz-land-o-lakes.jpg" width="920" height="690" alt="Professional technician trimming dead fronds from a tall palm tree in Lutz and Land O&#x27; Lakes, FL." title="Professional technician trimming dead fronds from a tall palm tree in Lutz and Land O&#x27; Lakes, FL." loading="eager" decoding="async" fetchpriority="high">
     </figure>
   </header>
   <!-- INTRO -->
@@ -61,7 +61,7 @@ publishedDate: "2026-12-16"
     <h3>1. Over-Pruning (The "Hurricane Cut" or "Poodle Cut")</h3>
     <p>Never cut away healthy green fronds pointing horizontally or upward. Green fronds perform photosynthesis and produce vital nutrients like potassium and magnesium. Stripping them starves the palm, weakens the trunk (causing "pencil-pointing"), and invites disease. Always follow the <strong>9-to-3 rule</strong>: only prune fronds hanging below an imaginary horizontal line across the canopy.</p>
     <figure class="bcb-photo bcb-inline-photo bcb-inline-photo--tall">
-      <img src="/images/uploads/2026/12/proper-palm-pruning-9-to-3-rule-pasco-county.jpg" width="1050" height="1400" alt="Healthy trimmed palms at a front entry, with the green canopy left in place, in Pasco County, FL" title="Healthy trimmed palms at a front entry, with the green canopy left in place, in Pasco County, FL" loading="lazy" decoding="async">
+      <img src="/images/uploads/2026/12/proper-palm-pruning-9-to-3-rule-pasco-county.jpg" width="1050" height="1400" alt="Example of healthy Florida palm tree pruning following the horizontal 9 to 3 rule in Pasco County." title="Example of healthy Florida palm tree pruning following the horizontal 9 to 3 rule in Pasco County." loading="lazy" decoding="async">
     </figure>
     <h3>2. Trimming Too Close to the Trunk</h3>
     <p>Cutting frond boots flush against the trunk strips protective bark tissue, leaving open wounds where destructive fungi and palmetto weevils can enter.</p>

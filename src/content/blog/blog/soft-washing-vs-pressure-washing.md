@@ -27,7 +27,7 @@ publishedDate: "2026-12-16"
       </div>
     </div>
     <figure class="bcb-photo">
-      <img src="/images/uploads/2026/12/soft-washing-vs-pressure-washing-lutz-land-o-lakes.jpg" width="1344" height="768" alt="Clean stucco home exterior with white-trimmed windows and a paver walkway in Lutz and Land O&#x27; Lakes, FL" title="Clean stucco home exterior with white-trimmed windows and a paver walkway in Lutz and Land O&#x27; Lakes, FL" loading="eager" decoding="async" fetchpriority="high">
+      <img src="/images/uploads/2026/12/soft-washing-vs-pressure-washing-lutz-land-o-lakes.jpg" width="1344" height="768" alt="Professional soft washing technician cleaning exterior stucco siding in Lutz and Land O&#x27; Lakes, FL." title="Professional soft washing technician cleaning exterior stucco siding in Lutz and Land O&#x27; Lakes, FL." loading="eager" decoding="async" fetchpriority="high">
     </figure>
   </header>
   <!-- INTRO -->
@@ -43,7 +43,7 @@ publishedDate: "2026-12-16"
       <li><strong>Why It Works:</strong> Dense, porous hardscapes require intense mechanical pressure—often paired with a rotary surface cleaner—to lift deep tire marks, rust stains, and Florida clay or grime without leaving "zebra stripes."</li>
     </ul>
     <figure class="bcb-photo bcb-inline-photo bcb-inline-photo--tall">
-      <img src="/images/uploads/2026/12/pressure-washing-paver-patio-surface-cleaner-pasco-county.jpg" width="518" height="690" alt="Rotary surface cleaner pressure washing a paver patio in Pasco County, FL" title="Rotary surface cleaner pressure washing a paver patio in Pasco County, FL" loading="lazy" decoding="async">
+      <img src="/images/uploads/2026/12/pressure-washing-paver-patio-surface-cleaner-pasco-county.jpg" width="518" height="690" alt="Before and after comparison of soft wash house cleaning removing green algae from stucco in Pasco County." title="Before and after comparison of soft wash house cleaning removing green algae from stucco in Pasco County." loading="lazy" decoding="async">
     </figure>
   </section>
   <section class="bcb-section" aria-labelledby="bcb-post-what-is-soft-washing">
