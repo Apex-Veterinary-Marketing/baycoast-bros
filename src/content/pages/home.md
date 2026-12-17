@@ -426,7 +426,7 @@ scripts:
         </div>
       </article>
       <article class="bcb-feature-card">
-        <div class="bcb-media"><img src="/images/uploads/2026/06/ea96f2_33db7d6f268442c0a84ba6b3dd386f3cmv2.jpg" alt="Pool cage and screen enclosure cleaning in Land O' Lakes, FL by Bay Coast Bros" title="Pool cage cleaning in Land O' Lakes, FL by Bay Coast Bros" loading="lazy" decoding="async"></div>
+        <div class="bcb-media"><img src="/images/uploads/2026/12/screened-pool-cage-paver-deck-stock.jpg" alt="Screened pool cage over a paver pool deck in a Florida backyard" title="Pool cage cleaning in Land O' Lakes, FL by Bay Coast Bros" loading="lazy" decoding="async"></div>
         <div class="bcb-body">
           <h3>Pool Cage &amp; Enclosure Cleaning</h3>
           <p>Grime, algae, and webbing lifted off the frame and screen so the enclosure clears up and the whole pool deck feels open again.</p>
@@ -1003,9 +1003,9 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/#image4",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_33db7d6f268442c0a84ba6b3dd386f3cmv2.jpg",
-      "url": "/images/uploads/2026/06/ea96f2_33db7d6f268442c0a84ba6b3dd386f3cmv2.jpg",
-      "name": "Pool cage and screen enclosure cleaning in Land O' Lakes, FL by Bay Coast Bros",
+      "contentUrl": "/images/uploads/2026/12/screened-pool-cage-paver-deck-stock.jpg",
+      "url": "/images/uploads/2026/12/screened-pool-cage-paver-deck-stock.jpg",
+      "name": "Screened pool cage over a paver pool deck in a Florida backyard",
       "caption": "Pool cage cleaning in Land O' Lakes, FL by Bay Coast Bros",
       "description": "Pool cage and screen enclosure cleaning in Land O' Lakes, FL. Pool cage cleaning service by Bay Coast Bros Exterior Solutions in the Land O' Lakes and Tampa area.",
       "representativeOfPage": false

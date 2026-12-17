@@ -106,7 +106,7 @@ ogImage: "/images/uploads/2026/06/ea96f2_48dea4a926a94a6eabec2809f5b21976mv2.jpg
         </div>
       </article>
       <article class="bcb-feature-card">
-        <div class="bcb-media"><img src="/images/uploads/2026/06/ea96f2_33db7d6f268442c0a84ba6b3dd386f3cmv2.jpg" alt="Clear pool cage and screen enclosure after cleaning at a Lutz, FL residence" title="Pool cage and screen enclosure cleaning for Lutz, FL by Bay Coast Bros" loading="lazy" decoding="async"></div>
+        <div class="bcb-media"><img src="/images/uploads/2026/12/pool-cage-enclosure-sunset-stock.jpg" alt="Screened pool cage and paver deck at sunset in a Florida backyard" title="Pool cage and screen enclosure cleaning for Lutz, FL by Bay Coast Bros" loading="lazy" decoding="async"></div>
         <div class="bcb-body">
           <h3>Canopy Debris Dulls Enclosures</h3>
           <p>Oak and pine drop a steady layer onto cages and lanais under the tree line. Clearing the frames and screens brings the natural light back and protects the mesh from premature wear.</p>
@@ -620,9 +620,9 @@ ogImage: "/images/uploads/2026/06/ea96f2_48dea4a926a94a6eabec2809f5b21976mv2.jpg
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/lutz-fl-exterior-solutions/#image4",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_33db7d6f268442c0a84ba6b3dd386f3cmv2.jpg",
-      "url": "/images/uploads/2026/06/ea96f2_33db7d6f268442c0a84ba6b3dd386f3cmv2.jpg",
-      "name": "Clear pool cage and screen enclosure after cleaning at a Lutz, FL residence",
+      "contentUrl": "/images/uploads/2026/12/pool-cage-enclosure-sunset-stock.jpg",
+      "url": "/images/uploads/2026/12/pool-cage-enclosure-sunset-stock.jpg",
+      "name": "Screened pool cage and paver deck at sunset in a Florida backyard",
       "caption": "Pool cage and screen enclosure cleaning for Lutz, FL by Bay Coast Bros",
       "description": "Clear pool cage and screen enclosure after cleaning at a Lutz, FL residence. Exterior cleaning project by Bay Coast Bros Exterior Solutions in Lutz, FL.",
       "representativeOfPage": false

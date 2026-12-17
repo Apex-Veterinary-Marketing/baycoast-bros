@@ -2,7 +2,7 @@
 name: "Screen Enclosure Cleaning In Land O’ Lakes, FL"
 titleTag: "Screen Enclosure Cleaning in Land O' Lakes, FL | Bay Coast Bros"
 metaDescription: "Make your patio look new with screen enclosure cleaning in Land O’ Lakes, FL from Bay Coast Bros. Remove dirt, algae, and buildup from screens and frames."
-ogImage: "/images/uploads/2026/11/ea96f2_25af1c5361e647b79d71ef0d9757d5c4mv2.jpg"
+ogImage: "/images/uploads/2026/12/pool-cage-enclosure-sunset-stock.jpg"
 category: "exterior"
 scripts:
   - bcb-reviews
@@ -18,7 +18,7 @@ scripts:
         <a class="bcb-btn bcb-btn-secondary" href="tel:+18134071210">Call (813) 407-1210</a>
       </div>
     </div>
-    <img src="/images/uploads/2026/11/ea96f2_25af1c5361e647b79d71ef0d9757d5c4mv2.jpg" alt="Bay Coast Bros Exterior Solutions illustrated badge showing one crew member surface-cleaning a driveway and another cleaning a window" title="Screen enclosure frame and mesh cleaning in Land O' Lakes, FL" loading="eager" decoding="async">
+    <img src="/images/uploads/2026/12/pool-cage-enclosure-sunset-stock.jpg" alt="Screen enclosure frame and mesh over a backyard pool deck" title="Screen enclosure frame and mesh cleaning in Land O' Lakes, FL" loading="eager" decoding="async">
   </div>
   <h2 class="screen-reader-text" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Screen enclosure cleaning highlights</h2>
     <div class="bcb-grid" aria-label="Screen enclosure cleaning highlights">
@@ -519,9 +519,9 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/screen-enclosure-cleaning-in-land-o-lakes-fl/#image1",
-      "contentUrl": "/images/uploads/2026/11/ea96f2_25af1c5361e647b79d71ef0d9757d5c4mv2.jpg",
-      "url": "/images/uploads/2026/11/ea96f2_25af1c5361e647b79d71ef0d9757d5c4mv2.jpg",
-      "name": "Bay Coast Bros Exterior Solutions illustrated badge showing one crew member surface-cleaning a driveway and another cleaning a window",
+      "contentUrl": "/images/uploads/2026/12/pool-cage-enclosure-sunset-stock.jpg",
+      "url": "/images/uploads/2026/12/pool-cage-enclosure-sunset-stock.jpg",
+      "name": "Screen enclosure frame and mesh over a backyard pool deck",
       "caption": "Screen enclosure frame and mesh cleaning by Bay Coast Bros in Land O' Lakes, FL",
       "description": "Bay Coast Bros Exterior Solutions cleaning a screen enclosure's frames and mesh panels in Land O' Lakes, FL to restore clearer outdoor views.",
       "representativeOfPage": true

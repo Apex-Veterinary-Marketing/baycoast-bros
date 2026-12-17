@@ -2,7 +2,7 @@
 name: "Pool Cage Cleaning In Land O’ Lakes, FL"
 titleTag: "Pool Cage Cleaning Services in Land O' Lakes, FL | Bay Coast Bros"
 metaDescription: "Pool cage cleaning in Land O’ Lakes, FL from Bay Coast Bros: a rinse-and-soft-wash pass that lifts algae, mildew and lake-lot film from screens and frames."
-ogImage: "/images/uploads/2026/06/ea96f2_33db7d6f268442c0a84ba6b3dd386f3cmv2.jpg"
+ogImage: "/images/uploads/2026/12/screened-pool-cage-paver-deck-stock.jpg"
 category: "exterior"
 scripts:
   - bcb-reviews
@@ -18,7 +18,7 @@ scripts:
         <a class="bcb-btn bcb-btn-secondary" href="tel:+18134071210">Call (813) 407-1210</a>
       </div>
     </div>
-    <img src="/images/uploads/2026/06/ea96f2_33db7d6f268442c0a84ba6b3dd386f3cmv2.jpg" alt="Pool cage cleaning by Bay Coast Bros in Land O' Lakes, FL" title="Pool cage and screen enclosure cleaning in Land O' Lakes, FL" loading="eager" decoding="async">
+    <img src="/images/uploads/2026/12/screened-pool-cage-paver-deck-stock.jpg" alt="Screened pool cage over a paver pool deck in a Florida backyard" title="Pool cage and screen enclosure cleaning in Land O' Lakes, FL" loading="eager" decoding="async">
   </div>
   <h2 class="screen-reader-text" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Pool cage cleaning highlights</h2>
     <div class="bcb-grid" aria-label="Pool cage cleaning highlights">
@@ -597,9 +597,9 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/pool-cage-cleaning-in-land-o-lakes-fl/#image1",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_33db7d6f268442c0a84ba6b3dd386f3cmv2.jpg",
-      "url": "/images/uploads/2026/06/ea96f2_33db7d6f268442c0a84ba6b3dd386f3cmv2.jpg",
-      "name": "Pool cage cleaning by Bay Coast Bros in Land O' Lakes, FL",
+      "contentUrl": "/images/uploads/2026/12/screened-pool-cage-paver-deck-stock.jpg",
+      "url": "/images/uploads/2026/12/screened-pool-cage-paver-deck-stock.jpg",
+      "name": "Screened pool cage over a paver pool deck in a Florida backyard",
       "caption": "Pool cage and screen enclosure cleaning in Land O' Lakes, FL",
       "description": "Bay Coast Bros cleaning a pool cage and screen enclosure in Land O' Lakes, FL, clearing algae film and weather grime from the frame and screens.",
       "representativeOfPage": true

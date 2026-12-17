@@ -106,7 +106,7 @@ ogImage: "/images/uploads/2026/11/ea96f2_12082bedc09c4ad090b7a58870791a8amv2.jpg
         </div>
       </article>
       <article class="bcb-feature-card">
-        <div class="bcb-media"><img src="/images/uploads/2026/06/ea96f2_1e3ece8a636c4b03908a565a3e62dfa5mv2.png" alt="Clear screened lanai by a pond in a Wesley Chapel lagoon community" title="Screen enclosure and lanai cleaning for Wesley Chapel, FL by Bay Coast Bros" loading="lazy" decoding="async"></div>
+        <div class="bcb-media"><img src="/images/uploads/2026/12/lakefront-home-screened-lanai-stock.jpg" alt="Lakefront Florida home with a screened lanai and pool enclosure" title="Screen enclosure and lanai cleaning for Wesley Chapel, FL by Bay Coast Bros" loading="lazy" decoding="async"></div>
         <div class="bcb-body">
           <h3>Pond-Side Screens Cloud Quickly</h3>
           <p>Lanais facing retention ponds and the lagoon collect a green film on the mesh and frame fast. Routine enclosure washing keeps the view clear and stops that film from setting into the screen. The glass behind those enclosures gets the same attention through <a href="/window-cleaning-in-land-o-lakes-fl/">window cleaning in Wesley Chapel</a>.</p>
@@ -642,9 +642,9 @@ ogImage: "/images/uploads/2026/11/ea96f2_12082bedc09c4ad090b7a58870791a8amv2.jpg
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/wesley-chapel-fl-exterior-solutions/#image4",
-      "contentUrl": "/images/uploads/2026/06/ea96f2_1e3ece8a636c4b03908a565a3e62dfa5mv2.png",
-      "url": "/images/uploads/2026/06/ea96f2_1e3ece8a636c4b03908a565a3e62dfa5mv2.png",
-      "name": "Clear screened lanai by a pond in a Wesley Chapel lagoon community",
+      "contentUrl": "/images/uploads/2026/12/lakefront-home-screened-lanai-stock.jpg",
+      "url": "/images/uploads/2026/12/lakefront-home-screened-lanai-stock.jpg",
+      "name": "Lakefront Florida home with a screened lanai and pool enclosure",
       "caption": "Screen enclosure and lanai cleaning for Wesley Chapel, FL by Bay Coast Bros",
       "description": "Clear screened lanai by a pond in a Wesley Chapel lagoon community. Exterior cleaning project by Bay Coast Bros Exterior Solutions in Wesley Chapel, FL.",
       "representativeOfPage": false
