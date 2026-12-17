@@ -1,14 +1,16 @@
-/* Header fit after the Resources menu item was added (December 2026): the desktop menu
-   plus the Call Us button no longer fit beside the one-line script tagline, so Call Us wrapped
-   to a second row. The tagline now wraps to two lines on mid-size desktops and hides on small ones. */
-@media (min-width: 1025px) and (max-width: 1599px) {
+/* Header fit after the Resources menu item was added (December 2026). The header container is capped
+   at 1250px, so on every desktop width the menu + Call Us no longer fit beside the one-line script
+   tagline. The menu column now takes the width it needs and never wraps; the tagline column gets the
+   rest, the tagline wraps to two lines, and it hides on small desktops where even that doesn't fit. */
+@media (min-width: 1025px) {
+  #main-header .site-main-header-inner-wrap { grid-template-columns: minmax(0, 1fr) auto; }
+  #main-header .site-header-main-section-left { min-width: 0; }
+  #primary-menu { flex-wrap: nowrap; }
+  #primary-menu > li > a { white-space: nowrap; }
   .bcb-header-tagline { white-space: normal; max-width: 230px; font-size: 19px; }
 }
 @media (min-width: 1025px) and (max-width: 1199px) {
   .bcb-header-tagline { display: none; }
-}
-@media (min-width: 1025px) {
-  #primary-menu { flex-wrap: nowrap; }
 }
 
 /* Dropdowns (Services, Resources): the current page was marked with the same 3px underline bar as the
