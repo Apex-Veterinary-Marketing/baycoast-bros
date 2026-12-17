@@ -27,7 +27,7 @@ publishedDate: "2026-12-16"
       </div>
     </div>
     <figure class="bcb-photo">
-      <img src="/images/uploads/2026/12/palm-tree-trimming-service-lutz-land-o-lakes.jpg" width="920" height="690" alt="Professional technician trimming dead fronds from a tall palm tree in Lutz and Land O&#x27; Lakes, FL." title="Professional technician trimming dead fronds from a tall palm tree in Lutz and Land O&#x27; Lakes, FL." loading="eager" decoding="async" fetchpriority="high">
+      <img src="/images/uploads/2026/12/palm-tree-trimming-service-lutz-land-o-lakes.jpg" width="920" height="690" alt="Neatly trimmed palm trees beside a home in Lutz and Land O&#x27; Lakes, FL" title="Neatly trimmed palm trees beside a home in Lutz and Land O&#x27; Lakes, FL" loading="eager" decoding="async" fetchpriority="high">
     </figure>
   </header>
   <!-- INTRO -->

@@ -27,7 +27,7 @@ publishedDate: "2026-12-16"
       </div>
     </div>
     <figure class="bcb-photo">
-      <img src="/images/uploads/2026/12/paver-sealing-driveway-lutz-land-o-lakes.jpg" width="518" height="690" alt="Wet-look paver sealer application on a brick driveway in Lutz, FL." title="Wet-look paver sealer application on a brick driveway in Lutz, FL." loading="eager" decoding="async" fetchpriority="high">
+      <img src="/images/uploads/2026/12/paver-sealing-driveway-lutz-land-o-lakes.jpg" width="518" height="690" alt="Clean brick paver walkway leading to a driveway at a home in Lutz, FL" title="Clean brick paver walkway leading to a driveway at a home in Lutz, FL" loading="eager" decoding="async" fetchpriority="high">
     </figure>
   </header>
   <!-- INTRO -->
@@ -50,7 +50,7 @@ publishedDate: "2026-12-16"
     <h3>2. Persistent Weed Growth and Ant Hills</h3>
     <p>Proper sealing hardens the joint sand between pavers, turning it into a solid barrier. If weeds are sprouting between stones or fire ants are pushing up sand mounds, your joint sand has eroded and needs replacement and stabilization.</p>
     <figure class="bcb-photo bcb-inline-photo bcb-inline-photo--tall">
-      <img src="/images/uploads/2026/12/paver-sand-joint-restoration-hillsborough-county.jpg" width="518" height="690" alt="Technician sweeping fresh joint sand into driveway pavers in Hillsborough County, FL." title="Technician sweeping fresh joint sand into driveway pavers in Hillsborough County, FL." loading="lazy" decoding="async">
+      <img src="/images/uploads/2026/12/paver-sand-joint-restoration-hillsborough-county.jpg" width="518" height="690" alt="Paver walkway with sand-filled joints between the stones at a home in Hillsborough County, FL" title="Paver walkway with sand-filled joints between the stones at a home in Hillsborough County, FL" loading="lazy" decoding="async">
     </figure>
     <h3>3. Water Soaks In Instead of Beading</h3>
     <p>Try a quick water-drop test by pouring a cup of water onto your driveway pavers:</p>
