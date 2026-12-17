@@ -520,7 +520,7 @@ scripts:
           <li>A team that respects both your time and your property</li>
           <li>A dependable go-to for repeat exterior upkeep</li>
         </ul>
-        <img src="/images/uploads/2026/11/ea96f2_25af1c5361e647b79d71ef0d9757d5c4mv2.jpg" alt="Bay Coast Bros Exterior Solutions illustrated badge showing one crew member surface-cleaning a driveway and another cleaning a window" title="Bay Coast Bros Exterior Solutions" loading="lazy" decoding="async">
+        <img class="bcb-callout-logo" src="/images/uploads/2026/06/cropped-transp-logo-2.png" width="500" height="520" alt="Bay Coast Bros Exterior Solutions logo" title="Bay Coast Bros Exterior Solutions" loading="lazy" decoding="async">
       </article>
     </div>
   </section>
@@ -1013,11 +1013,11 @@ scripts:
     {
       "@type": "ImageObject",
       "@id": "https://baycoastbros.com/#image5",
-      "contentUrl": "/images/uploads/2026/11/ea96f2_25af1c5361e647b79d71ef0d9757d5c4mv2.jpg",
-      "url": "/images/uploads/2026/11/ea96f2_25af1c5361e647b79d71ef0d9757d5c4mv2.jpg",
-      "name": "Bay Coast Bros Exterior Solutions illustrated badge showing one crew member surface-cleaning a driveway and another cleaning a window",
+      "contentUrl": "/images/uploads/2026/06/cropped-transp-logo-2.png",
+      "url": "/images/uploads/2026/06/cropped-transp-logo-2.png",
+      "name": "Bay Coast Bros Exterior Solutions logo",
       "caption": "Bay Coast Bros Exterior Solutions",
-      "description": "Commercial exterior cleaning result in the Land O' Lakes and Tampa area. Commercial exterior cleaning service by Bay Coast Bros Exterior Solutions.",
+      "description": "Bay Coast Bros Exterior Solutions logo, exterior cleaning in Land O' Lakes, Lutz and the Tampa area.",
       "representativeOfPage": false
     },
     {

@@ -330,6 +330,7 @@
     #bcb-home .bcb-video-card p { color: var(--bcb-body); }
     #bcb-home .bcb-video-card video, #bcb-home .bcb-image-callout img { width: 100%; border-radius: var(--r-md); display: block; }
     #bcb-home .bcb-image-callout img { margin-top: 14px; }
+    #bcb-home .bcb-image-callout img.bcb-callout-logo { aspect-ratio: 1 / 1; height: auto; object-fit: contain; background: #eef6fd; padding: 28px; box-sizing: border-box; } /* current logo (transparent PNG) in the old badge's square slot */
 
     /* ============ FAQ accordions ============ */
     #bcb-home .bcb-faq { overflow: visible !important; }
